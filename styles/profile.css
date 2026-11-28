@@ -2282,3 +2282,62 @@
     max-width: 180px;
   }
 }
+
+/* 7 Categorized Expertise Areas + Licences Grid */
+.expertise-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.expertise-category-card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 30px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.expertise-licences-card {
+  background: linear-gradient(180deg, #ffffff 0%, #faf8f3 100%);
+  border-color: #dcd4c4;
+}
+.expertise-category-head {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding-bottom: 16px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--color-border);
+}
+.expertise-category-head h3 {
+  font-family: var(--font-source-serif), serif;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin: 0;
+}
+.expertise-items-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.expertise-items-list li {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+@media (max-width: 860px) {
+  .expertise-categories-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .expertise-category-card {
+    padding: 24px 20px;
+  }
+}

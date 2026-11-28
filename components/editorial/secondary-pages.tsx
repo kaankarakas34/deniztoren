@@ -4,11 +4,19 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  Award,
+  BarChart3,
   BookOpen,
   Briefcase,
+  Building2,
   Check,
+  Globe,
+  Landmark,
   Mail,
+  Rocket,
   TrendingUp,
+  Users,
+  Wallet,
 } from 'lucide-react';
 import {
   getAbout,
@@ -125,33 +133,193 @@ export async function AboutPage({ locale }: { locale: Locale }) {
     about?.portraitAlt || home?.heroPortraitAlt || 'Deniz Tören';
   const competenciesId = tr ? 'yetkinliklerim' : 'competencies';
 
-  const competencies = about?.expertise?.length
-    ? about.expertise
-    : tr
-      ? [
-          'Ticari ve Kurumsal Krediler (Commercial & Corporate Credits)',
-          'Kurumsal Finans (Corporate Finance)',
-          'Proje Finansmanı (Project Finance)',
-          'Nakit Yönetimi ve Hazine (Cash Management & Treasury)',
-          'Sendikasyon Kredileri ve Tahvil İhracı',
-          'Uluslararası Finans ve Dış Ticaret Finansmanı',
-          'Murabaha İşlemleri',
-          'Finansal Analiz, Raporlama ve Kredi Analizi',
-          'Risk Yönetimi ve Stratejik Karar Alma',
-          'Ekip Liderliği ve Organizasyonel Yönetim',
-        ]
-      : [
-          'Commercial & Corporate Credits',
-          'Corporate Finance',
-          'Project Finance',
-          'Cash Management & Treasury',
-          'Syndication Loans & Bond Issuance',
-          'International Finance & Trade Finance',
-          'Murabaha Transactions',
-          'Financial Analysis, Reporting & Credit Analysis',
-          'Risk Management & Strategic Decision-Making',
-          'Team Management & Organizational Leadership',
-        ];
+  const expertiseCategories = tr
+    ? [
+        {
+          icon: Building2,
+          title: 'Kurumsal ve Ticari Finansman',
+          items: [
+            'Ticari ve Kurumsal Krediler',
+            'Şirket Değerleme',
+            'Startup Değerleme',
+            'Şirket Satın Alma ve Birleşmesi (M&A)',
+            'Dış Ticaret Finansmanı',
+            'Alternatif Finansman Yöntemleri',
+            'Proje Finansman ve Temelleri',
+            'CEO’lar için Kurumsal Finansman',
+            'İnşaat Taahhüt Sektöründe Kredilendirme',
+            'Finansal Kurumlarla Stratejik İlişkilerin Yönetimi',
+          ],
+        },
+        {
+          icon: BarChart3,
+          title: 'Finansal Yönetim ve Analiz',
+          items: [
+            'Finansal Analiz',
+            'Bilanço Okuma Teknikleri',
+            'Nakit Yönetimi, İşletme Sermayesi ve Bilanço Yönetimi',
+            'Finansal Planlama',
+            'Stratejik Finans Yönetimi',
+            'Finansal Risk Yönetimi ve Uygulamaları',
+            'Hazine Risk Yönetimi ve Uygulamaları',
+            'Yorumlarla Her Şirket Yöneticisine Gerekli 100 Temel Rasyo',
+            'Sektörel Bazlı Bilanço Yorumlama',
+          ],
+        },
+        {
+          icon: Rocket,
+          title: 'Girişimcilik ve Startup Danışmanlığı',
+          items: [
+            'Girişimcilik',
+            'Girişimciler için Asansör Konuşması Hazırlama',
+            'Girişimciler için Yatırımcı Sunumu Hazırlama',
+            'İş Planı Oluşturma ve Önceliklendirme',
+            'Startup Değerleme',
+            'Finansal Okuryazarlık (Startup odaklı)',
+          ],
+        },
+        {
+          icon: Users,
+          title: 'Liderlik, Kurumsallaşma ve İnsan Kaynakları',
+          items: [
+            'Etkin Liderlik',
+            'Aile Şirketlerinde Kurumsallaşma',
+            'İşe Alım (Finans ve Finansman Alanlarında)',
+            'Yöneticiler için Finans ve Finansal Okuryazarlık',
+          ],
+        },
+        {
+          icon: Landmark,
+          title: 'Sermaye ve Yatırım Piyasaları',
+          items: [
+            'Yatırım Yönetimi, Değerleme ve Değerlendirme',
+            'Portföy Yönetimi',
+            'Borsalar (Kripto, Amerika Borsası, BİST)',
+            'Tahvil & Bonolar',
+            'Türev Piyasa İşlemleri',
+            'Kripto Piyasaları',
+            'Piyasalar ve Emtialar',
+            'Çoklu Piyasalarda Teknik Analiz',
+            'Harmonik Formasyonlar',
+          ],
+        },
+        {
+          icon: Globe,
+          title: 'Makroekonomi ve Politika Analizleri',
+          items: [
+            'Türkiye Ekonomisi',
+            'Dünya Ekonomisi',
+            'Makro Analiz',
+            'Para ve Maliye Politikası',
+            'Dış Politika',
+          ],
+        },
+        {
+          icon: Wallet,
+          title: 'Kişisel Finans ve Bireysel Yatırım',
+          items: [
+            'Kişisel Finans ve Fon Yönetimi',
+            'Tasarruf & Yatırım',
+            'Finansal Özgürlük için Bireysel Fon Yönetimi',
+            'Gayrimenkul Yatırımı',
+            'Yeşil Finans(man)',
+            'Bütçe(leme)',
+          ],
+        },
+      ]
+    : [
+        {
+          icon: Building2,
+          title: 'Corporate & Commercial Financing',
+          items: [
+            'Commercial & Corporate Credits',
+            'Company Valuation',
+            'Startup Valuation',
+            'Mergers & Acquisitions (M&A)',
+            'Foreign Trade Finance',
+            'Alternative Financing Methods',
+            'Project Finance & Fundamentals',
+            'Corporate Finance for CEOs',
+            'Lending in the Construction & Contracting Sector',
+            'Strategic Financial Institution Relationship Management',
+          ],
+        },
+        {
+          icon: BarChart3,
+          title: 'Financial Management & Analysis',
+          items: [
+            'Financial Analysis',
+            'Balance Sheet Reading Techniques',
+            'Cash Management, Working Capital & Balance Sheet Management',
+            'Financial Planning',
+            'Strategic Financial Management',
+            'Financial Risk Management & Applications',
+            'Treasury Risk Management & Applications',
+            '100 Essential Ratios Every Executive Needs (with Commentary)',
+            'Sector-Based Balance Sheet Interpretation',
+          ],
+        },
+        {
+          icon: Rocket,
+          title: 'Entrepreneurship & Startup Advisory',
+          items: [
+            'Entrepreneurship',
+            'Elevator Pitch Preparation for Founders',
+            'Investor Pitch Deck Preparation',
+            'Business Plan Creation & Prioritization',
+            'Startup Valuation',
+            'Financial Literacy (Startup-Focused)',
+          ],
+        },
+        {
+          icon: Users,
+          title: 'Leadership, Governance & Human Resources',
+          items: [
+            'Effective Leadership',
+            'Institutionalization in Family Businesses',
+            'Hiring & Recruitment (Finance & Financing Roles)',
+            'Finance & Financial Literacy for Executives',
+          ],
+        },
+        {
+          icon: Landmark,
+          title: 'Capital & Investment Markets',
+          items: [
+            'Investment Management, Valuation & Appraisal',
+            'Portfolio Management',
+            'Exchanges (Crypto, US Equities, BIST)',
+            'Bonds & Fixed Income',
+            'Derivatives Market Transactions',
+            'Crypto Markets',
+            'Markets & Commodities',
+            'Multi-Market Technical Analysis',
+            'Harmonic Patterns',
+          ],
+        },
+        {
+          icon: Globe,
+          title: 'Macroeconomics & Policy Analysis',
+          items: [
+            'Turkish Economy',
+            'Global Economy',
+            'Macro Analysis',
+            'Monetary & Fiscal Policy',
+            'Foreign Policy',
+          ],
+        },
+        {
+          icon: Wallet,
+          title: 'Personal Finance & Individual Investing',
+          items: [
+            'Personal Finance & Fund Management',
+            'Saving & Investing',
+            'Personal Fund Management for Financial Freedom',
+            'Real Estate Investment',
+            'Green Finance',
+            'Budgeting',
+          ],
+        },
+      ];
 
   const experiences = tr
     ? [
@@ -436,7 +604,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* Yetkinliklerim & Lisanslar Section (Ivory Surface) */}
+      {/* Yetkinliklerim & Uzmanlık Alanlarım Section (Ivory Surface) */}
       <section
         className="subpage-section bg-ivory"
         id={competenciesId}
@@ -445,34 +613,50 @@ export async function AboutPage({ locale }: { locale: Locale }) {
         <div className="container">
           <div className="subpage-section-head">
             <h2 id="competencies-heading" className="section-heading-serif">
-              {tr ? 'Yetkinliklerim ve Lisanslar' : 'Competencies & Licences'}
+              {tr
+                ? 'Yetkinliklerim ve Uzmanlık Alanlarım'
+                : 'Competencies & Areas of Expertise'}
             </h2>
             <p className="section-lead-text">
               {tr
-                ? 'Kurumsal bankacılık ve uluslararası proje finansmanı süreçlerinde uzmanlaştığım temel alanlar ve resmi lisanslar.'
-                : 'Core competencies built across corporate banking, international project finance and capital markets licences.'}
+                ? 'Kurumsal finansmandan makroekonomiye, girişimcilikten sermaye piyasalarına uzanan 7 ana uzmanlık alanı ve resmi lisanslar.'
+                : 'Seven core areas of expertise spanning corporate financing, macroeconomics, entrepreneurship and capital markets, alongside official licences.'}
             </p>
           </div>
 
-          <div className="competencies-split">
-            <div className="competencies-card">
-              <h3>{tr ? 'Temel Yetkinlikler' : 'Core Competencies'}</h3>
-              <ul className="competencies-grid-list">
-                {competencies.map((item) => (
-                  <li key={item} className="competency-item">
-                    <Check
-                      size={15}
-                      className="practice-check"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          <div className="expertise-categories-grid">
+            {expertiseCategories.map((category) => {
+              const Icon = category.icon;
+              return (
+                <article key={category.title} className="expertise-category-card">
+                  <div className="expertise-category-head">
+                    <Icon size={19} className="gold-icon" aria-hidden="true" />
+                    <h3>{category.title}</h3>
+                  </div>
+                  <ul className="expertise-items-list">
+                    {category.items.map((item) => (
+                      <li key={item} className="competency-item">
+                        <Check
+                          size={14}
+                          className="practice-check"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              );
+            })}
 
-            <div className="competencies-card">
-              <h3>{tr ? 'Lisans ve Sertifikalar' : 'Licences & Certifications'}</h3>
+            {/* 8th Balanced Slot: Licences & Certifications */}
+            <article className="expertise-category-card expertise-licences-card">
+              <div className="expertise-category-head">
+                <Award size={19} className="gold-icon" aria-hidden="true" />
+                <h3>
+                  {tr ? 'Lisans ve Sertifikalar' : 'Licences & Certifications'}
+                </h3>
+              </div>
               <div className="credentials-list">
                 {licenses.map((lic) => (
                   <div key={lic.title} className="credential-row">
@@ -496,7 +680,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
                 </span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </a>
-            </div>
+            </article>
           </div>
         </div>
       </section>
