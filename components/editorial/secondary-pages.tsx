@@ -1,10 +1,12 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import {
+  ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Building2,
-  GraduationCap,
+  BookOpen,
+  Check,
+  Linkedin,
   Mail,
   TrendingUp,
 } from 'lucide-react';
@@ -120,6 +122,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
     : undefined;
   const portrait = about?.portrait || home?.heroPortrait;
   const portraitAlt = about?.portraitAlt || home?.heroPortraitAlt || 'Deniz Tören';
+  const competenciesId = tr ? 'yetkinliklerim' : 'competencies';
 
   const focusAreas = about?.expertise?.length
     ? about.expertise
@@ -127,14 +130,14 @@ export async function AboutPage({ locale }: { locale: Locale }) {
       ? [
           'Küresel Makroekonomi ve Merkez Bankası Politikaları',
           'Kurumsal Finans, Sermaye Yapısı ve Şirket Değerleme',
-          'Kurumsal Hazine, Likidite ve Finansal Risk Yönetimi',
-          'Yönetici Finans Eğitimi ve Karar Okuryazarlığı',
+          'Finansal Piyasalar, Likidite ve Risk Analizi',
+          'Finansal Okuryazarlık ve Stratejik Perspektif',
         ]
       : [
           'Global Macroeconomics & Central Bank Policy Regimes',
           'Corporate Finance, Capital Structure & Valuation',
-          'Corporate Treasury, Liquidity & Financial Risk Management',
-          'Executive Finance Education & Decision Literacy',
+          'Financial Markets, Liquidity & Risk Analysis',
+          'Financial Literacy & Strategic Perspective',
         ];
 
   return (
@@ -150,16 +153,27 @@ export async function AboutPage({ locale }: { locale: Locale }) {
                   : 'Understanding finance, interpreting global markets in context and keeping the bigger picture in view.')}
             </p>
             <div className="subpage-hero-actions">
-              <Link className="button-gold" href={href(locale, 'services')}>
-                {tr ? 'Danışmanlık Hizmetleri' : 'Advisory Services'}
-                <ArrowRight size={17} aria-hidden="true" />
-              </Link>
+              <a className="button-gold" href={`#${competenciesId}`}>
+                {tr ? 'Yetkinliklerim' : 'My Competencies'}
+                <ArrowDown size={17} aria-hidden="true" />
+              </a>
               <Link
                 className="button-secondary-light"
-                href={href(locale, 'contact')}
+                href={href(locale, 'articles')}
               >
-                {t.nav.contact}
+                <BookOpen size={16} aria-hidden="true" />
+                {tr ? 'Yazılarımı Oku' : 'Read My Writing'}
               </Link>
+              <a
+                className="hero-text-link"
+                href="https://www.linkedin.com/in/deniztoren/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Linkedin size={15} aria-hidden="true" />
+                LinkedIn
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
             </div>
           </div>
 
@@ -193,25 +207,49 @@ export async function AboutPage({ locale }: { locale: Locale }) {
                 <p>
                   {home?.editorialNote ||
                     (tr
-                      ? 'Veriyi bağlamıyla okumak, farklı olasılıkları birlikte düşünmek ve büyük resmi gözden kaçırmamak. Bu yayının ve danışmanlık anlayışının odağında, finansı karmaşıklıktan arındırıp stratejik değere dönüştürmek var.'
-                      : 'Reading data in context, weighing competing scenarios and never losing sight of the broader picture. Transforming financial complexity into strategic clarity sits at the core of this practice.')}
+                      ? 'Veriyi bağlamıyla okumak, farklı olasılıkları birlikte düşünmek ve büyük resmi gözden kaçırmamak. Bu yayının odağında, finansı karmaşıklıktan arındırıp anlaşılır kılmak var.'
+                      : 'Reading data in context, weighing competing scenarios and never losing sight of the broader picture. Making finance clear and accessible sits at the heart of this publication.')}
                 </p>
                 <p>
                   {tr
-                    ? 'Deniz Tören platformu üç birbirini besleyen disiplini bir araya getirir: kurumlar ve yönetim kurulları için bağımsız finansal danışmanlık, profesyoneller için uygulamalı finans akademisi ve piyasa gürültüsünden uzak editoryal makro analizler.'
-                    : 'This platform brings together three mutually reinforcing disciplines: independent financial advisory for enterprises and boards, an applied executive finance academy, and calm, noise-free macroeconomic research.'}
+                    ? 'Bu kişisel yayında küresel ekonomi, finansal piyasalar, kurumsal finans ve kitap notları üzerine bağımsız yazılar ve derinlemesine analizler paylaşıyorum.'
+                    : 'On this personal publication I share independent essays, market analyses and book notes covering the global economy, financial markets and corporate finance.'}
                 </p>
               </div>
             )}
           </div>
 
-          <aside className="about-focus-panel">
-            <h3>{tr ? 'Çalışma ve Odak Alanları' : 'Areas of Focus'}</h3>
+          <aside
+            className="about-focus-panel"
+            id={competenciesId}
+            aria-labelledby="competencies-heading"
+          >
+            <h3 id="competencies-heading">
+              {tr ? 'Yetkinliklerim ve Odak Alanlarım' : 'Competencies & Focus'}
+            </h3>
             <ul>
               {focusAreas.map((item) => (
-                <li key={item}>{item}</li>
+                <li key={item} className="competency-item">
+                  <Check
+                    size={15}
+                    className="practice-check"
+                    aria-hidden="true"
+                  />
+                  <span>{item}</span>
+                </li>
               ))}
             </ul>
+            <a
+              className="practice-action-link competencies-linkedin-link"
+              href="https://www.linkedin.com/in/deniztoren/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>
+                {tr ? 'LinkedIn Profilini İncele' : 'View LinkedIn Profile'}
+              </span>
+              <ArrowUpRight size={15} aria-hidden="true" />
+            </a>
           </aside>
         </div>
       </section>
@@ -219,36 +257,6 @@ export async function AboutPage({ locale }: { locale: Locale }) {
       <section className="subpage-section bg-ivory">
         <div className="container">
           <div className="about-bridge-grid">
-            <Link href={href(locale, 'services')} className="bridge-link-row">
-              <Building2 size={20} className="gold-icon" aria-hidden="true" />
-              <div>
-                <strong>{tr ? 'Hizmetler & Danışmanlık' : 'Advisory & Services'}</strong>
-                <span>
-                  {tr
-                    ? 'Kurumsal finans, hazine, değerleme ve C-level karar desteği'
-                    : 'Corporate finance, treasury, valuation & boardroom counsel'}
-                </span>
-              </div>
-              <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-
-            <Link href={href(locale, 'education')} className="bridge-link-row">
-              <GraduationCap
-                size={20}
-                className="gold-icon"
-                aria-hidden="true"
-              />
-              <div>
-                <strong>{tr ? 'Finans Akademisi' : 'Finance Academy'}</strong>
-                <span>
-                  {tr
-                    ? 'Canlı makroekonomi, şirket değerleme ve kurum içi atölyeler'
-                    : 'Live macroeconomics, valuation & custom corporate cohorts'}
-                </span>
-              </div>
-              <ArrowRight size={17} aria-hidden="true" />
-            </Link>
-
             <Link href={href(locale, 'articles')} className="bridge-link-row">
               <TrendingUp size={20} className="gold-icon" aria-hidden="true" />
               <div>
@@ -257,6 +265,37 @@ export async function AboutPage({ locale }: { locale: Locale }) {
                   {tr
                     ? 'Küresel ekonomi, piyasalar ve strateji üzerine derinlemesine notlar'
                     : 'In-depth commentary on the global economy and financial markets'}
+                </span>
+              </div>
+              <ArrowRight size={17} aria-hidden="true" />
+            </Link>
+
+            <a
+              href="https://www.linkedin.com/in/deniztoren/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bridge-link-row"
+            >
+              <Linkedin size={20} className="gold-icon" aria-hidden="true" />
+              <div>
+                <strong>LinkedIn</strong>
+                <span>
+                  {tr
+                    ? 'Profesyonel geçmiş, deneyimler ve güncel paylaşımlar'
+                    : 'Professional background, experience and updates'}
+                </span>
+              </div>
+              <ArrowUpRight size={17} aria-hidden="true" />
+            </a>
+
+            <Link href={href(locale, 'contact')} className="bridge-link-row">
+              <Mail size={20} className="gold-icon" aria-hidden="true" />
+              <div>
+                <strong>{t.nav.contact}</strong>
+                <span>
+                  {tr
+                    ? 'Yazılar hakkında sorular, medya ve işbirliği için doğrudan iletişim'
+                    : 'Direct contact for reader questions, media and collaborations'}
                 </span>
               </div>
               <ArrowRight size={17} aria-hidden="true" />
@@ -290,19 +329,15 @@ export async function ContactPage({
 
   const selectedTopic = service || course;
   const isSyllabus = intent === 'syllabus';
-  const topicTypeLabel = service
-    ? tr
-      ? 'Danışmanlık Talebi'
-      : 'Advisory Inquiry'
-    : course
-      ? isSyllabus
-        ? tr
-          ? 'Müfredat Talebi'
-          : 'Syllabus Request'
-        : tr
-          ? 'Eğitim Ön Kayıt & Bilgi'
-          : 'Programme Registration'
-      : undefined;
+  const topicTypeLabel = selectedTopic
+    ? isSyllabus
+      ? tr
+        ? 'İçerik Talebi'
+        : 'Content Request'
+      : tr
+        ? 'İletişim Konusu'
+        : 'Inquiry Topic'
+    : undefined;
 
   const mailtoHref = email
     ? selectedTopic
@@ -313,42 +348,42 @@ export async function ContactPage({
   const pathways = tr
     ? [
         {
-          icon: Building2,
-          title: 'Kurumsal Danışmanlık & Ön Görüşme',
-          desc: 'Sermaye yapısı, hazine/risk yönetimi veya yönetim kurulu danışmanlığı için gizli ön toplantı talep edin.',
-          subject: 'Danışmanlık Talebi — Ön Görüşme',
-        },
-        {
-          icon: GraduationCap,
-          title: 'Eğitim Ön Kayıt & Kurumsal Teklif',
-          desc: 'Masterclass dönem takvimi, örnek müfredat veya şirket içi grup eğitimi için bilgi alın.',
-          subject: 'Finans Akademisi — Kayıt / Bilgi Talebi',
+          icon: BookOpen,
+          title: 'Yazılar & Okuyucu Soruları',
+          desc: 'Yayınlanan yazılar, analizler ve kitap notları üzerine görüş veya sorularınızı paylaşın.',
+          subject: 'Yazılar Hakkında — Okuyucu Notu',
         },
         {
           icon: TrendingUp,
-          title: 'Basın, Konuşma & Editoryal İletişim',
-          desc: 'Konferans konuşmaları, medya değerlendirmeleri veya yayınlara dair okuyucu soruları.',
-          subject: 'Medya & Editoryal İletişim',
+          title: 'Basın, Podcast & Konuşma Davetleri',
+          desc: 'Ekonomi ve finans üzerine medya değerlendirmeleri, röportaj ve etkinlik davetleri.',
+          subject: 'Medya & Konuşma Daveti',
+        },
+        {
+          icon: Mail,
+          title: 'İşbirliği & Genel İletişim',
+          desc: 'Ortak projeler, editoryal katkılar veya doğrudan iletişim için e-posta gönderin.',
+          subject: 'İşbirliği & İletişim',
         },
       ]
     : [
         {
-          icon: Building2,
-          title: 'Corporate Advisory & Discovery Call',
-          desc: 'Request a confidential introductory meeting for corporate finance, treasury risk or boardroom counsel.',
-          subject: 'Advisory Inquiry — Discovery Call',
-        },
-        {
-          icon: GraduationCap,
-          title: 'Academy Registration & Corporate Cohorts',
-          desc: 'Enquire about upcoming masterclass dates, sample syllabi or custom in-house workshops.',
-          subject: 'Finance Academy — Registration / Enquiry',
+          icon: BookOpen,
+          title: 'Writing & Reader Notes',
+          desc: 'Share thoughts, feedback or questions regarding published essays and book notes.',
+          subject: 'Reader Note — Writing',
         },
         {
           icon: TrendingUp,
-          title: 'Media, Speaking & Editorial',
-          desc: 'Keynote invitations, press commentary and reader correspondence regarding published research.',
-          subject: 'Media & Editorial Enquiry',
+          title: 'Media, Podcasts & Speaking',
+          desc: 'Press commentary, podcast conversations and conference speaking invitations.',
+          subject: 'Media & Speaking Invitation',
+        },
+        {
+          icon: Mail,
+          title: 'Collaborations & General Contact',
+          desc: 'Reach out directly for editorial collaborations or general correspondence.',
+          subject: 'Collaboration & Contact',
         },
       ];
 
@@ -360,8 +395,8 @@ export async function ContactPage({
             <h1>{t.nav.contact}</h1>
             <p className="subpage-hero-lead">
               {tr
-                ? 'Kurumsal danışmanlık, yönetici eğitimleri, medya talepleri veya analizler hakkında gizlilik esaslı doğrudan iletişime geçebilirsiniz.'
-                : 'Reach out directly and confidentially for corporate advisory, executive finance programmes, speaking engagements or editorial enquiries.'}
+                ? 'Yazılar hakkında sorularınız, paylaşmak istediğiniz bir görüşünüz, medya veya işbirliği talepleriniz için doğrudan iletişime geçebilirsiniz.'
+                : 'Reach out directly with questions about my writing, a perspective to share, speaking invitations or editorial collaborations.'}
             </p>
           </div>
         </div>

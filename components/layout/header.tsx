@@ -54,12 +54,8 @@ export function Header({ locale }: { locale: Locale }) {
     },
     { label: t.nav.about, url: href(locale, 'about') },
     {
-      label: t.nav.services,
-      url: href(locale, 'services'),
-    },
-    {
-      label: t.nav.education,
-      url: href(locale, 'education'),
+      label: locale === 'tr' ? 'Yetkinliklerim' : 'Competencies',
+      url: `${href(locale, 'about')}#${locale === 'tr' ? 'yetkinliklerim' : 'competencies'}`,
     },
   ];
 

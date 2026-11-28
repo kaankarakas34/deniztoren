@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import { textFor } from '@/lib/copy';
-import { href, type Locale } from '@/lib/site';
+import { categoryNames, href, type Locale } from '@/lib/site';
 
 export function Footer({ locale }: { locale: Locale }) {
   const t = textFor(locale);
   const tr = locale === 'tr';
+  const competenciesHref = `${href(locale, 'about')}#${tr ? 'yetkinliklerim' : 'competencies'}`;
 
   return (
     <footer className="site-footer">
-      <div className="footer-columns container">
+      <div className="footer-columns footer-columns-editorial container">
         {/* Brand Column */}
         <div className="footer-col-brand">
           <Link className="wordmark" href={href(locale)}>
@@ -18,114 +19,69 @@ export function Footer({ locale }: { locale: Locale }) {
                 .
               </span>
             </span>
-            <span className="wordmark-subtitle">
-              {tr
-                ? 'FİNANS · STRATEJİ · AKADEMİ'
-                : 'FINANCE · STRATEGY · ACADEMY'}
-            </span>
           </Link>
           <p className="footer-bio">
             {tr
-              ? 'Karmaşık finansal dinamiklerde doğru kararlar almak için stratejik kurumsal danışmanlık, bağımsız piyasa analizleri ve ileri düzey eğitimler.'
-              : 'Strategic corporate advisory, independent market research and executive masterclasses for sound decision-making in volatile markets.'}
+              ? 'Küresel ekonomi, finansal piyasalar, kurumsal finans ve kitaplar üzerine bağımsız yazılar, analizler ve kişisel notlar.'
+              : 'Independent essays, analyses and personal notes on the global economy, financial markets, corporate finance and books.'}
           </p>
           <p className="footer-disclaimer-note">
             {tr
-              ? 'Bu sitede yer alan analiz ve içerikler genel bilgilendirme niteliğindedir; kişiye özel yatırım tavsiyesi değildir.'
-              : 'Analyses and contents on this site are for general informational purposes and do not constitute individual investment advice.'}
+              ? 'Bu sitede yer alan yazılar genel bilgilendirme niteliğindedir; kişiye özel yatırım tavsiyesi değildir.'
+              : 'Essays and analyses on this site are for general informational purposes and do not constitute individual investment advice.'}
           </p>
         </div>
 
-        {/* Services Column */}
+        {/* Publication Column */}
         <div className="footer-col">
-          <h5>{tr ? 'Hizmetler & Danışmanlık' : 'Advisory & Services'}</h5>
+          <h5>{tr ? 'Yazılar & Konular' : 'Writing & Topics'}</h5>
           <ul>
             <li>
-              <Link href={href(locale, 'services')}>
-                {tr
-                  ? 'Stratejik Finans Danışmanlığı'
-                  : 'Strategic Corporate Advisory'}
-              </Link>
+              <Link href={href(locale, 'articles')}>{t.allArticles}</Link>
             </li>
-            <li>
-              <Link href={href(locale, 'services')}>
-                {tr
-                  ? 'Kurumsal Hazine & Risk Yönetimi'
-                  : 'Treasury & Risk Management'}
-              </Link>
-            </li>
-            <li>
-              <Link href={href(locale, 'services')}>
-                {tr
-                  ? 'Yönetim Kurulu Karar Desteği'
-                  : 'Boardroom & C-Level Counsel'}
-              </Link>
-            </li>
-            <li>
-              <Link href={href(locale, 'contact')}>
-                {tr ? 'Danışmanlık Talebi Başlat' : 'Request Advisory Call'}
-              </Link>
-            </li>
+            {(
+              [
+                'global-economy',
+                'corporate-finance',
+                'perspectives',
+                'book-notes',
+              ] as const
+            ).map((cat) => (
+              <li key={cat}>
+                <Link href={`${href(locale, 'articles')}?category=${cat}`}>
+                  {categoryNames[locale][cat]}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* Academy Column */}
+        {/* Profile & Legal Column */}
         <div className="footer-col">
-          <h5>{tr ? 'Finans Akademisi' : 'Finance Academy'}</h5>
+          <h5>{tr ? 'Profil & Bağlantılar' : 'Profile & Links'}</h5>
           <ul>
             <li>
-              <Link href={href(locale, 'education')}>
-                {tr ? 'Makroekonomi Masterclass' : 'Macroeconomics Masterclass'}
-              </Link>
+              <Link href={href(locale, 'about')}>{t.nav.about}</Link>
             </li>
             <li>
-              <Link href={href(locale, 'education')}>
-                {tr
-                  ? 'Şirket Değerleme & Modelleme'
-                  : 'Corporate Valuation & Modeling'}
-              </Link>
+              <a href={competenciesHref}>
+                {tr ? 'Yetkinliklerim' : 'Competencies'}
+              </a>
             </li>
             <li>
-              <Link href={href(locale, 'education')}>
-                {tr
-                  ? 'Kurumlara Özel Finans Atölyesi'
-                  : 'Tailored Corporate Cohorts'}
-              </Link>
+              <Link href={href(locale, 'contact')}>{t.nav.contact}</Link>
             </li>
             <li>
-              <Link href={href(locale, 'contact')}>
-                {tr
-                  ? 'Ön Kayıt ve Müfredat Bilgisi'
-                  : 'Syllabus & Registration'}
-              </Link>
-            </li>
-          </ul>
-        </div>
-
-        {/* Publication & Legal Column */}
-        <div className="footer-col">
-          <h5>{tr ? 'Yayın & Kurumsal' : 'Research & Legal'}</h5>
-          <ul>
-            <li>
-              <Link href={href(locale, 'articles')}>
-                {tr ? 'Tüm Yazılar & Analizler' : 'All Articles & Analysis'}
-              </Link>
-            </li>
-            <li>
-              <Link href={href(locale, 'about')}>
-                {tr ? 'Deniz Tören Hakkında' : 'About Deniz Tören'}
-              </Link>
-            </li>
-            <li>
-              <Link href={href(locale, 'contact')}>
-                {tr ? 'İletişim & Randevu' : 'Contact & Inquiries'}
-              </Link>
+              <a
+                href="https://www.linkedin.com/in/deniztoren/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
             </li>
             <li>
               <Link href={href(locale, 'privacy')}>{t.privacy}</Link>
-            </li>
-            <li>
-              <Link href={href(locale, 'cookies')}>{t.cookies}</Link>
             </li>
             <li>
               <Link href={href(locale, 'disclaimer')}>{t.disclaimer}</Link>

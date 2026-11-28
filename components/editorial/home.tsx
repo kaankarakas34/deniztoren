@@ -1,13 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BookOpen,
-  Building2,
-  Check,
-  GraduationCap,
-} from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BookOpen, Check } from 'lucide-react';
 import {
   getAbout,
   getHome,
@@ -63,33 +56,7 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
           'Financial Literacy & Long-Term Perspective',
         ];
 
-  const serviceTitles = home?.services?.length
-    ? home.services.map((s) => s.title)
-    : tr
-      ? [
-          'Stratejik Finans & Yatırım Danışmanlığı',
-          'Kurumsal Hazine & Finansal Risk Yönetimi',
-          'Yönetim Kurulu & C-Level Karar Desteği',
-        ]
-      : [
-          'Strategic Corporate Advisory & Valuation',
-          'Corporate Treasury & Financial Risk Management',
-          'Boardroom & C-Level Strategic Counsel',
-        ];
-
-  const courseTitles = home?.courses?.length
-    ? home.courses.map((c) => c.title)
-    : tr
-      ? [
-          'Makroekonomi & Küresel Piyasaları Okuma Masterclass',
-          'Kurumsal Finans, Şirket Değerleme ve Modelleme',
-          'Kurumlara Özel Finans Eğitimi & Şirket İçi Atölyeler',
-        ]
-      : [
-          'Macroeconomics & Global Markets Masterclass',
-          'Corporate Finance, Business Valuation & Modeling',
-          'Custom Corporate Finance Training & Workshops',
-        ];
+  const competenciesHref = `${href(locale, 'about')}#${tr ? 'yetkinliklerim' : 'competencies'}`;
 
   return (
     <div className="executive-home">
@@ -268,17 +235,22 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
             </div>
 
             <div className="hero-capabilities">
-              <Link href={href(locale, 'services')} className="cap-link">
-                {tr ? 'Danışmanlık Hizmetleri' : 'Advisory Services'}
+              <a href={competenciesHref} className="cap-link">
+                {tr ? 'Yetkinliklerim' : 'Competencies'}
                 <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
+              </a>
               <span className="cap-sep" aria-hidden="true">
                 ·
               </span>
-              <Link href={href(locale, 'education')} className="cap-link">
-                {tr ? 'Finans Akademisi' : 'Finance Academy'}
+              <a
+                href="https://www.linkedin.com/in/deniztoren/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="cap-link"
+              >
+                LinkedIn
                 <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
+              </a>
               <span className="cap-sep" aria-hidden="true">
                 ·
               </span>
@@ -593,13 +565,10 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                 {tr ? 'Hakkımda Sayfasına Git' : 'Read More About Me'}
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
-              <Link
-                className="text-secondary-link"
-                href={href(locale, 'contact')}
-              >
-                {tr ? 'Doğrudan İletişim' : 'Get in Touch'}
+              <a className="button-outline-navy" href={competenciesHref}>
+                {tr ? 'Yetkinliklerim' : 'My Competencies'}
                 <ArrowUpRight size={16} aria-hidden="true" />
-              </Link>
+              </a>
             </div>
           </div>
 
@@ -621,90 +590,7 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      {/* 4. DANIŞMANLIK & EĞİTİMLER — REFINED 2-COLUMN SUPPORTING BAND (WHITE SURFACE) */}
-      <section
-        className="work-learn-band"
-        aria-labelledby="work-learn-heading"
-      >
-        <div className="container">
-          <div className="work-learn-header">
-            <h2 id="work-learn-heading" className="section-heading-serif">
-              {tr ? 'Birlikte Çalışmak ve Öğrenmek' : 'Work & Learn Together'}
-            </h2>
-            <p className="section-lead-text">
-              {tr
-                ? 'Yazıların yanı sıra kurumlara finansal danışmanlık veriyor, yöneticiler ve yatırımcılar için uygulamalı eğitim programları düzenliyorum.'
-                : 'Alongside writing, I advise enterprises on corporate finance and lead applied executive finance programmes.'}
-            </p>
-          </div>
-
-          <div className="work-learn-grid">
-            {/* Consulting Card */}
-            <article className="work-learn-card light-card">
-              <div className="wl-card-top">
-                <Building2 size={20} className="gold-icon" aria-hidden="true" />
-                <span>{tr ? 'Danışmanlık' : 'Advisory'}</span>
-              </div>
-              <h3>{tr ? 'Kurumsal Finans Hizmetleri' : 'Corporate Advisory'}</h3>
-              <p>
-                {home?.servicesIntro ||
-                  (tr
-                    ? 'Sermaye yapısı, kurumsal hazine, risk yönetimi ve yönetim kurulu karar süreçlerinde bağımsız danışmanlık.'
-                    : 'Independent counsel on capital structure, corporate treasury, risk management and boardroom decisions.')}
-              </p>
-              <ul className="wl-list">
-                {serviceTitles.slice(0, 3).map((title) => (
-                  <li key={title}>
-                    <Check
-                      size={15}
-                      className="practice-check"
-                      aria-hidden="true"
-                    />
-                    <span>{title}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link className="practice-action-link" href={href(locale, 'services')}>
-                <span>{tr ? 'Hizmetleri İncele' : 'Explore Services'}</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </article>
-
-            {/* Academy Card */}
-            <article className="work-learn-card dark-card">
-              <div className="wl-card-top">
-                <GraduationCap
-                  size={20}
-                  className="gold-icon"
-                  aria-hidden="true"
-                />
-                <span>{tr ? 'Akademi' : 'Academy'}</span>
-              </div>
-              <h3>{tr ? 'Finans Eğitimleri & Masterclass' : 'Executive Programmes'}</h3>
-              <p>
-                {home?.educationIntro ||
-                  (tr
-                    ? 'Gerçek piyasa verileri ve bilanço vakalarıyla makroekonomi, şirket değerleme ve kurum içi finans atölyeleri.'
-                    : 'Applied masterclasses in macroeconomics, corporate valuation and custom in-house finance workshops.')}
-              </p>
-              <ul className="wl-list">
-                {courseTitles.slice(0, 3).map((title) => (
-                  <li key={title}>
-                    <Check size={15} className="gold-icon" aria-hidden="true" />
-                    <span>{title}</span>
-                  </li>
-                ))}
-              </ul>
-              <Link className="button-gold" href={href(locale, 'education')}>
-                <span>{tr ? 'Eğitim Programlarını Gör' : 'View Programmes'}</span>
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. MEDIA (IF AVAILABLE) */}
+      {/* 4. MEDIA (IF AVAILABLE) */}
       {media[0] ? (
         <section
           className="executive-media-section container"

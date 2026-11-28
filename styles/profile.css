@@ -1966,3 +1966,44 @@
     padding: 28px 22px;
   }
 }
+
+/* Yetkinliklerim & Editorial Footer Refinements */
+:where(#yetkinliklerim, #competencies) {
+  scroll-margin-top: 96px;
+}
+.button-outline-navy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid var(--color-navy);
+  color: var(--color-navy);
+  background: transparent;
+  font-size: 14px;
+  font-weight: 550;
+  border-radius: 6px;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.button-outline-navy:hover {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+.competency-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.competencies-linkedin-link {
+  margin-top: 22px;
+}
+.footer-columns-editorial {
+  grid-template-columns: 1.6fr 1fr 1fr;
+}
+@media (max-width: 900px) {
+  .footer-columns-editorial {
+    grid-template-columns: 1fr;
+  }
+}
