@@ -2245,3 +2245,40 @@
     padding: 26px 22px;
   }
 }
+
+/* Circular Executive Portrait Medallion (Homepage Plate & About Hero) */
+.dossier-avatar {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid rgba(185, 149, 98, 0.7);
+  box-shadow: 0 8px 20px -6px rgba(7, 15, 26, 0.55);
+  flex-shrink: 0;
+  background: var(--color-slate);
+}
+.dossier-avatar-img {
+  object-fit: cover;
+  transform: scale(1.06);
+}
+.about-portrait {
+  margin-left: auto;
+  width: 240px;
+  max-width: 240px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 2px solid rgba(185, 149, 98, 0.65);
+  box-shadow: 0 24px 48px -14px rgba(7, 15, 26, 0.6);
+}
+.about-portrait .portrait-image {
+  object-fit: cover;
+  transform: scale(1.06);
+}
+@media (max-width: 960px) {
+  .about-portrait {
+    margin-left: 0;
+    width: 180px;
+    max-width: 180px;
+  }
+}

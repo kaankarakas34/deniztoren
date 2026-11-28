@@ -261,124 +261,116 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
             </div>
           </EditorialIntro>
 
-          {/* Right Column: Author Portrait or Personal Author & Latest Issue Card */}
+          {/* Right Column: Personal Author Plate with Portrait & Latest Issue */}
           <div className="hero-visual-column">
-            {portrait ? (
-              <figure className="portrait-frame">
-                <Image
-                  src={portrait}
-                  alt={portraitAlt || 'Deniz Tören'}
-                  fill
-                  sizes="(max-width: 760px) 100vw, 440px"
-                  className="portrait-image"
-                  priority
+            <div className="dossier-plate">
+              <svg
+                className="dossier-guilloche"
+                viewBox="0 0 400 400"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="320"
+                  cy="80"
+                  r="160"
+                  stroke="currentColor"
+                  strokeWidth="0.6"
                 />
-                <figcaption className="portrait-caption">
-                  <strong>Deniz Tören</strong>
-                  <span>
-                    {tr
-                      ? 'Finans · Piyasalar · Perspektifler'
-                      : 'Finance · Markets · Perspectives'}
-                  </span>
-                </figcaption>
-              </figure>
-            ) : (
-              <div className="dossier-plate">
-                <svg
-                  className="dossier-guilloche"
-                  viewBox="0 0 400 400"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <circle
-                    cx="320"
-                    cy="80"
-                    r="160"
-                    stroke="currentColor"
-                    strokeWidth="0.6"
-                  />
-                  <circle
-                    cx="320"
-                    cy="80"
-                    r="130"
-                    stroke="currentColor"
-                    strokeWidth="0.6"
-                  />
-                  <circle
-                    cx="320"
-                    cy="80"
-                    r="100"
-                    stroke="currentColor"
-                    strokeWidth="0.6"
-                  />
-                  <circle
-                    cx="320"
-                    cy="80"
-                    r="70"
-                    stroke="currentColor"
-                    strokeWidth="0.6"
-                  />
-                  <line
-                    x1="0"
-                    y1="260"
-                    x2="400"
-                    y2="260"
-                    stroke="currentColor"
-                    strokeWidth="0.5"
-                  />
-                </svg>
+                <circle
+                  cx="320"
+                  cy="80"
+                  r="130"
+                  stroke="currentColor"
+                  strokeWidth="0.6"
+                />
+                <circle
+                  cx="320"
+                  cy="80"
+                  r="100"
+                  stroke="currentColor"
+                  strokeWidth="0.6"
+                />
+                <circle
+                  cx="320"
+                  cy="80"
+                  r="70"
+                  stroke="currentColor"
+                  strokeWidth="0.6"
+                />
+                <line
+                  x1="0"
+                  y1="260"
+                  x2="400"
+                  y2="260"
+                  stroke="currentColor"
+                  strokeWidth="0.5"
+                />
+              </svg>
 
-                <div className="dossier-top">
+              <div className="dossier-top">
+                {portrait ? (
+                  <div className="dossier-avatar">
+                    <Image
+                      src={portrait}
+                      alt={portraitAlt || 'Deniz Tören'}
+                      fill
+                      sizes="76px"
+                      className="dossier-avatar-img"
+                      priority
+                    />
+                  </div>
+                ) : (
                   <div className="dossier-seal" aria-hidden="true">
                     DT
                   </div>
-                  <div className="dossier-identity">
-                    <strong>Deniz Tören</strong>
-                    <span>
-                      {tr
-                        ? 'Finans · Piyasalar · Perspektifler'
-                        : 'Finance · Markets · Perspectives'}
-                    </span>
-                  </div>
-                </div>
-
-                {featured ? (
-                  <div className="author-latest-box">
-                    <span className="author-latest-meta">
-                      {tr ? 'Son Yayın' : 'Latest Issue'} ·{' '}
-                      {categoryNames[locale][featured.entry.category]}
-                    </span>
-                    <Link
-                      href={storyHref(featured)}
-                      className="author-latest-title"
-                    >
-                      {featured.entry.title}
-                    </Link>
-                    <p className="author-latest-excerpt">
-                      {featured.entry.excerpt}
-                    </p>
-                    <Link
-                      href={storyHref(featured)}
-                      className="author-latest-read"
-                    >
-                      <span>{tr ? 'Yazıyı Oku' : 'Read Essay'}</span>
-                      <ArrowRight size={15} aria-hidden="true" />
-                    </Link>
-                  </div>
-                ) : null}
-
-                <div className="author-plate-footer">
-                  <Link href={href(locale, 'about')}>
-                    {tr ? 'Yazar Hakkında' : 'About the Author'}
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </Link>
-                  <Link href={href(locale, 'articles')}>
-                    {tr ? 'Tüm Arşiv' : 'Full Archive'}
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </Link>
+                )}
+                <div className="dossier-identity">
+                  <strong>Deniz Tören</strong>
+                  <span>
+                    {tr
+                      ? 'Finance Manager Overseas Projects · Nurol İnşaat'
+                      : 'Finance Manager Overseas Projects · Nurol Construction'}
+                  </span>
                 </div>
               </div>
-            )}
+
+              {featured ? (
+                <div className="author-latest-box">
+                  <span className="author-latest-meta">
+                    {tr ? 'Son Yayın' : 'Latest Issue'} ·{' '}
+                    {categoryNames[locale][featured.entry.category]}
+                  </span>
+                  <Link
+                    href={storyHref(featured)}
+                    className="author-latest-title"
+                  >
+                    {featured.entry.title}
+                  </Link>
+                  <p className="author-latest-excerpt">
+                    {featured.entry.excerpt}
+                  </p>
+                  <Link
+                    href={storyHref(featured)}
+                    className="author-latest-read"
+                  >
+                    <span>{tr ? 'Yazıyı Oku' : 'Read Essay'}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </div>
+              ) : null}
+
+              <div className="author-plate-footer">
+                <Link href={href(locale, 'about')}>
+                  {tr ? 'Yazar Hakkında' : 'About the Author'}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </Link>
+                <a href={competenciesHref}>
+                  {tr ? 'Yetkinliklerim' : 'Competencies'}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
