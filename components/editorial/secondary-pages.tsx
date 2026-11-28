@@ -160,10 +160,10 @@ export async function AboutPage({ locale }: { locale: Locale }) {
           period: 'Tem 2023 – Günümüz · İstanbul',
           roles: [
             {
-              title: 'Finance Manager Overseas Projects',
+              title: 'International Finance Manager (Overseas Projects)',
               dates: 'Nis 2025 – Günümüz',
               summary:
-                'Körfez piyasasından sağlanan 5 yıl vadeli, 300 Milyon ABD Doları tutarındaki sendikasyon finansmanı işleminde kilit rol üstlendi.',
+                'Körfez piyasasından sağlanan ve Türkiye’de bu alanda bugüne kadar gerçekleştirilen en büyük finansman olma özelliğini taşıyan 5 yıl vadeli, 300 Milyon ABD Doları tutarındaki sendikasyon finansmanı işleminde kilit rol üstlendi.',
             },
             {
               title: 'Assistant Manager Finance',
@@ -210,10 +210,10 @@ export async function AboutPage({ locale }: { locale: Locale }) {
           period: 'Jul 2023 – Present · Istanbul',
           roles: [
             {
-              title: 'Finance Manager Overseas Projects',
+              title: 'International Finance Manager (Overseas Projects)',
               dates: 'Apr 2025 – Present',
               summary:
-                'Played a major role in the execution of a 5-year USD 300 Million Syndicated Financing Facility from the Gulf market.',
+                'Played a major role in the execution of a 5-year USD 300 Million Syndicated Financing Facility from the Gulf market, which stands as the largest financing of its kind ever arranged in Turkey.',
             },
             {
               title: 'Assistant Manager Finance',
@@ -319,8 +319,8 @@ export async function AboutPage({ locale }: { locale: Locale }) {
             <h1>Deniz Tören</h1>
             <p className="about-role-line">
               {tr
-                ? 'Finance Manager Overseas Projects · Nurol İnşaat · İstanbul, Türkiye'
-                : 'Finance Manager Overseas Projects · Nurol Construction · Istanbul, Türkiye'}
+                ? 'International Finance Manager · Nurol İnşaat ve Ticaret A.Ş. · İstanbul, Türkiye'
+                : 'International Finance Manager · Nurol Construction and Trading Co. Inc. · Istanbul, Türkiye'}
             </p>
             <p className="subpage-hero-lead">
               {about?.intro ||
@@ -409,7 +409,19 @@ export async function AboutPage({ locale }: { locale: Locale }) {
               </div>
               <div>
                 <dt>{tr ? 'Mevcut Görev' : 'Current Role'}</dt>
-                <dd>Finance Manager Overseas Projects · Nurol İnşaat</dd>
+                <dd>
+                  {tr
+                    ? 'International Finance Manager · Nurol İnşaat ve Ticaret A.Ş.'
+                    : 'International Finance Manager · Nurol Construction & Trading'}
+                </dd>
+              </div>
+              <div>
+                <dt>{tr ? 'Öne Çıkan İşlem' : 'Landmark Transaction'}</dt>
+                <dd>
+                  {tr
+                    ? 'USD 300M 5 Yıl Vadeli Körfez Sendikasyonu (Türkiye’de türünün en büyüğü) · $250M Tahvil İhracı'
+                    : 'USD 300M 5-Year Gulf Syndicated Facility (largest of its kind in Turkey) · $250M Bond Issuance'}
+                </dd>
               </div>
               <div>
                 <dt>{tr ? 'Akademik' : 'Academic'}</dt>

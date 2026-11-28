@@ -329,8 +329,8 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                   <strong>Deniz Tören</strong>
                   <span>
                     {tr
-                      ? 'Finance Manager Overseas Projects · Nurol İnşaat'
-                      : 'Finance Manager Overseas Projects · Nurol Construction'}
+                      ? 'International Finance Manager · Nurol İnşaat'
+                      : 'International Finance Manager · Nurol Construction'}
                   </span>
                 </div>
               </div>
@@ -548,8 +548,8 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
             </blockquote>
             <p className="author-bio-paragraph">
               {tr
-                ? 'Bankacılık sektöründeki 10 yıllık kurumsal finans deneyiminin ardından 2023 yılında reel sektöre geçerek Nurol İnşaat bünyesinde uluslararası projeler finans yöneticisi olarak görev alıyorum. Aynı zamanda Uluslararası Ticaret ve Finans alanında doktora çalışmalarımı sürdürüyor; 2020’den bu yana üniversitelerde gönüllü eğitimler ve girişim destek STK’larında finans mentorluğu yürütüyorum.'
-                : 'Following 10 years of corporate finance experience in banking, I transitioned to the real sector in 2023 as Finance Manager for Overseas Projects at Nurol Construction. Alongside my PhD studies in International Trade and Finance, I have been delivering voluntary university trainings and startup NGO finance mentorship since 2020.'}
+                ? 'Bankacılık sektöründeki 10 yıllık kurumsal finans deneyiminin ardından 2023 yılında reel sektöre geçerek Nurol İnşaat bünyesinde International Finance Manager olarak görev alıyorum; Körfez piyasasından sağlanan ve Türkiye’de türünün en büyüğü olan 5 yıl vadeli 300 Milyon ABD Doları tutarındaki sendikasyon finansmanı işleminde kilit rol üstlendim. 2020’den bu yana üniversitelerde gönüllü eğitimler ve girişim destek STK’larında finans mentorluğu yürütüyorum.'
+                : 'Following 10 years of corporate finance experience in banking, I joined Nurol Construction in 2023 and currently serve as International Finance Manager, recently playing a major role in a 5-year USD 300 Million Gulf syndicated financing facility—the largest of its kind ever arranged in Turkey. Since 2020, I have also provided voluntary university trainings and startup NGO finance mentorship.'}
             </p>
             <div className="perspective-links">
               <Link className="button-navy" href={href(locale, 'about')}>
