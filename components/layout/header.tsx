@@ -49,6 +49,11 @@ export function Header({ locale }: { locale: Locale }) {
 
   const primaryNavigation = [
     {
+      label: t.nav.articles,
+      url: href(locale, 'articles'),
+    },
+    { label: t.nav.about, url: href(locale, 'about') },
+    {
       label: t.nav.services,
       url: href(locale, 'services'),
     },
@@ -56,12 +61,6 @@ export function Header({ locale }: { locale: Locale }) {
       label: t.nav.education,
       url: href(locale, 'education'),
     },
-    {
-      label: t.nav.articles,
-      url: href(locale, 'articles'),
-    },
-    { label: t.nav.about, url: href(locale, 'about') },
-    { label: t.nav.contact, url: href(locale, 'contact') },
   ];
 
   const languages = (
@@ -112,7 +111,7 @@ export function Header({ locale }: { locale: Locale }) {
           </nav>
           <div className="header-actions">
             <Link className="header-cta-pill" href={href(locale, 'contact')}>
-              {locale === 'tr' ? 'Görüşme Planla' : 'Book Advisory'}
+              {t.nav.contact}
             </Link>
             <Link
               className="icon-button"
@@ -181,7 +180,7 @@ export function Header({ locale }: { locale: Locale }) {
             href={href(locale, 'contact')}
             onClick={close}
           >
-            {locale === 'tr' ? 'Görüşme Planla' : 'Book Advisory'}
+            {t.nav.contact}
           </Link>
           {languages}
         </div>

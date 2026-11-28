@@ -6,12 +6,7 @@ import {
   BookOpen,
   Building2,
   Check,
-  Clock,
   GraduationCap,
-  Layers,
-  ShieldCheck,
-  TrendingUp,
-  Users,
 } from 'lucide-react';
 import {
   getAbout,
@@ -43,192 +38,63 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
   const t = textFor(locale);
   const tr = locale === 'tr';
   const featured = posts.find((post) => post.entry.featured) ?? posts[0];
-  const latest = posts
-    .filter((post) => post.slug !== featured?.slug)
-    .slice(0, 4);
+  const restPosts = posts.filter((post) => post.slug !== featured?.slug);
+  const railPosts = restPosts.slice(0, 4);
+  const morePosts = restPosts.slice(4, 7);
   const newsletter = safeExternalUrl(settings?.newsletterUrl);
   const portrait = home?.heroPortrait || about?.portrait;
   const portraitAlt = home?.heroPortrait
     ? home.heroPortraitAlt
     : about?.portraitAlt;
 
-  const defaultServices = tr
-    ? [
-        {
-          title: 'Stratejik Finans & Yatırım Danışmanlığı',
-          tag: 'Öne Çıkan · Yönetici Danışmanlığı',
-          description:
-            'Sermaye yapısının optimize edilmesi, yatırım fizibilite çalışmaları, şirket değerlemesi ve büyüme kararlarında üst düzey finansal ortaklık.',
-          deliverables: [
-            'Dinamik finansal modelleme ve senaryo simülasyonları',
-            'Yatırım fizibilitesi ve şirket değerleme analizi',
-            'Çalışma sermayesi ve nakit akış optimizasyonu',
-          ],
-          actionText: 'Görüşme Talep Edin',
-        },
-        {
-          title: 'Kurumsal Hazine & Finansal Risk Yönetimi',
-          tag: 'Hazine & Risk Mimarisi',
-          description:
-            'Döviz kurları, faiz oranları ve likidite dalgalanmalarına karşı şirketinizi koruyan proaktif risk yönetimi modelleri.',
-          deliverables: [
-            'Şirkete özel kur ve faiz risk haritası tespiti',
-            'Türev ürünler ve korunma (hedging) stratejileri',
-            'Kurumsal hazine yönetmeliği ve nakit güvencesi',
-          ],
-          actionText: 'Teklif & Detay Alın',
-        },
-        {
-          title: 'Yönetim Kurulu & C-Level Karar Desteği',
-          tag: 'Stratejik Akıl & Mentörlük',
-          description:
-            'CEO, CFO ve Yönetim Kurulları için makroekonomik trendler, küresel dengeler ve kritik eşiklerde bağımsız stratejik akıl.',
-          deliverables: [
-            'Aylık makroekonomik yönetici brifingi',
-            'Yönetim kurulu toplantılarına bağımsız katılım',
-            'Belirsizlik ve piyasa şokları dönemi kriz masası',
-          ],
-          actionText: 'Görüşme Planlayın',
-        },
-      ]
-    : [
-        {
-          title: 'Strategic Corporate Advisory & Valuation',
-          tag: 'Flagship · Executive Advisory',
-          description:
-            'Optimising capital structure, investment appraisal, corporate valuation, and strategic growth financing for enterprises.',
-          deliverables: [
-            'Dynamic financial modeling and scenario stress-testing',
-            'Investment feasibility and valuation analysis',
-            'Working capital and cash-flow optimization',
-          ],
-          actionText: 'Request a Consultation',
-        },
-        {
-          title: 'Corporate Treasury & Financial Risk Management',
-          tag: 'Treasury & Risk Architecture',
-          description:
-            'Proactive risk management architectures shielding your corporate balance sheet against FX volatility and interest rate shocks.',
-          deliverables: [
-            'Tailored corporate FX and interest rate risk mapping',
-            'Derivative instruments and strategic hedging execution',
-            'Treasury policy architecture and liquidity safeguards',
-          ],
-          actionText: 'Request Proposal',
-        },
-        {
-          title: 'Boardroom & C-Level Strategic Counsel',
-          tag: 'Strategic Counsel',
-          description:
-            'Independent macro counsel and decision-support for CEOs, CFOs, and Boards navigating geopolitical and market transitions.',
-          deliverables: [
-            'Monthly macroeconomic executive briefings',
-            'Independent advisory participation in board meetings',
-            'Crisis decision-support during market disruptions',
-          ],
-          actionText: 'Schedule a Meeting',
-        },
-      ];
+  const focusAreas = about?.expertise?.length
+    ? about.expertise
+    : tr
+      ? [
+          'Küresel Ekonomi, Faiz Döngüleri ve Merkez Bankaları',
+          'Kurumsal Finans, Sermaye Yapısı ve Şirket Değerleme',
+          'Kitap Notları, Stratejik Düşünme ve Karar Bilimi',
+          'Finansal Okuryazarlık ve Uzun Vadeli Perspektif',
+        ]
+      : [
+          'Global Economy, Rate Cycles & Central Banks',
+          'Corporate Finance, Capital Structure & Valuation',
+          'Book Notes, Strategic Thinking & Decision Science',
+          'Financial Literacy & Long-Term Perspective',
+        ];
 
-  const defaultCourses = tr
-    ? [
-        {
-          title: 'Makroekonomi & Küresel Piyasaları Okuma Masterclass',
-          tag: 'Yeni Dönem · Canlı & İnteraktif',
-          duration: '4 Hafta · 16 Saat · Canlı Online',
-          targetAudience: 'Yatırımcılar, Finans Yöneticileri, Analistler',
-          description:
-            'Merkez bankaları bilançoları, faiz döngüleri, küresel likidite akımları ve döviz-emtia hareketlerini profesyonel bir fon yöneticisi gözüyle okumayı öğrenin.',
-          curriculum: [
-            'Fed, ECB ve TCMB Faiz & Likidite Politikaları',
-            'Enflasyon, Getiri Eğrisi (Yield Curve) ve Varlık Fiyatlaması',
-            'Canlı Piyasa Verileriyle Makro Senaryo Simülasyonu',
-          ],
-          actionText: 'Müfredatı Gör & Ön Kayıt Ol',
-        },
-        {
-          title: 'Kurumsal Finans, Şirket Değerleme ve Modelleme',
-          tag: 'Yönetici Serisi · Uygulamalı Excel',
-          duration: '3 Hafta · 12 Saat · Uygulamalı Atölye',
-          targetAudience: 'CFO’lar, Finans Müdürleri, Şirket Ortakları',
-          description:
-            'Bir şirketin gerçek değerini hesaplama, bilanço dinamiklerini analiz etme ve yatırım fizibilitesini profesyonelce modelleme yetkinliği kazanın.',
-          curriculum: [
-            'İndirgenmiş Nakit Akımları (DCF) ve Çarpanlar Yöntemi',
-            'Şirket Birleşmeleri (M&A) ve Sinerji Modellemesi',
-            'Çalışma Sermayesi ve Sermaye Maliyeti (WACC) Hesabı',
-          ],
-          actionText: 'Müfredatı Gör & Ön Kayıt Ol',
-        },
-        {
-          title: 'Kurumlara Özel Finans Eğitimi & Şirket İçi Atölyeler',
-          tag: 'Kurumsal Çözüm · Hibrit',
-          duration: 'Özel Takvim · Şirketinize Uyarlanmış',
-          targetAudience: 'Yönetim Ekipleri, Hazine ve Finans Dışı Yöneticiler',
-          description:
-            'Şirketinizin kendi mali tabloları ve sektör dinamikleri üzerinden kurgulanan; karar kalitesini ve finansal okuryazarlığı artıran kurumsal program.',
-          curriculum: [
-            'Finans Dışı Yöneticiler İçin Bilanço ve Kârlılık Okuma',
-            'Departman Bütçeleri ve Nakit Akışı Yönetimi',
-            'Risk Farkındalığı ve Kriz Dönemi Karar Alma Simülasyonu',
-          ],
-          actionText: 'Kurumsal Teklif İsteyin',
-        },
-      ]
-    : [
-        {
-          title: 'Macroeconomics & Global Markets Masterclass',
-          tag: 'New Cohort · Live & Interactive',
-          duration: '4 Weeks · 16 Hours · Live Cohort',
-          targetAudience: 'Investors, Finance Directors, Analysts',
-          description:
-            'Learn to interpret central bank balance sheets, interest rate regimes, global liquidity cycles and asset pricing like an institutional investor.',
-          curriculum: [
-            'Fed, ECB & Emerging Market Central Bank Mechanics',
-            'Inflation Dynamics, Yield Curves & Asset Valuation',
-            'Live Market Data & Real-Time Macro Scenario Modeling',
-          ],
-          actionText: 'View Syllabus & Register',
-        },
-        {
-          title: 'Corporate Finance, Business Valuation & Modeling',
-          tag: 'Executive Series · Hands-on Excel',
-          duration: '3 Weeks · 12 Hours · Workshop',
-          targetAudience: 'CFOs, Finance Managers, Founders',
-          description:
-            'Master intrinsic enterprise valuation, balance sheet forensics, and actionable investment decision modeling with real corporate cases.',
-          curriculum: [
-            'Discounted Cash Flow (DCF) & Multiples Valuation',
-            'M&A Financial Architecture & Synergy Modeling',
-            'Working Capital Management & Cost of Capital (WACC)',
-          ],
-          actionText: 'View Syllabus & Register',
-        },
-        {
-          title: 'Custom Corporate Finance Training & Workshops',
-          tag: 'Corporate Cohorts · Hybrid',
-          duration: 'Flexible Schedule · Tailored Curriculum',
-          targetAudience: 'Executive Teams, Treasury & Non-Finance Leaders',
-          description:
-            'Built around your own corporate balance sheet and industry dynamics to sharpen decision quality and financial intelligence across teams.',
-          curriculum: [
-            'Financial Statement & Profitability Mastery for Non-Finance Leaders',
-            'Departmental Budgeting & Cash-Flow Discipline',
-            'Risk Awareness & Crisis Management Simulation',
-          ],
-          actionText: 'Request Corporate Proposal',
-        },
-      ];
+  const serviceTitles = home?.services?.length
+    ? home.services.map((s) => s.title)
+    : tr
+      ? [
+          'Stratejik Finans & Yatırım Danışmanlığı',
+          'Kurumsal Hazine & Finansal Risk Yönetimi',
+          'Yönetim Kurulu & C-Level Karar Desteği',
+        ]
+      : [
+          'Strategic Corporate Advisory & Valuation',
+          'Corporate Treasury & Financial Risk Management',
+          'Boardroom & C-Level Strategic Counsel',
+        ];
 
-  const services = home?.services?.length ? home.services : defaultServices;
-  const courses = home?.courses?.length ? home.courses : defaultCourses;
-  const [flagshipCourse, ...secondaryCourses] = courses;
+  const courseTitles = home?.courses?.length
+    ? home.courses.map((c) => c.title)
+    : tr
+      ? [
+          'Makroekonomi & Küresel Piyasaları Okuma Masterclass',
+          'Kurumsal Finans, Şirket Değerleme ve Modelleme',
+          'Kurumlara Özel Finans Eğitimi & Şirket İçi Atölyeler',
+        ]
+      : [
+          'Macroeconomics & Global Markets Masterclass',
+          'Corporate Finance, Business Valuation & Modeling',
+          'Custom Corporate Finance Training & Workshops',
+        ];
 
   return (
     <div className="executive-home">
-      {/* 1. HERO SECTION */}
+      {/* 1. PERSONAL EDITORIAL HERO (DEEP NAVY + SUBTLE FINANCIAL BACKDROP) */}
       <section className="executive-hero" aria-labelledby="home-heading">
-        {/* Ultra-subtle institutional financial chart & coordinate grid backdrop */}
         <svg
           className="hero-financial-backdrop"
           viewBox="0 0 1440 680"
@@ -295,10 +161,8 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
           </defs>
 
           <g mask="url(#heroFadeMask)">
-            {/* Subtle Coordinate Grid */}
             <rect width="1440" height="680" fill="url(#heroGridPattern)" />
 
-            {/* Subtle Volume / Market Breadth Bars along lower horizon */}
             <g fill="#BFD5E6" fillOpacity="0.06">
               <rect x="420" y="612" width="6" height="68" />
               <rect x="444" y="628" width="6" height="52" />
@@ -342,7 +206,6 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
               <rect x="1356" y="458" width="6" height="222" />
             </g>
 
-            {/* Primary Macro Trend Curve + Soft Area Fill */}
             <path
               d="M0 548 L112 522 L218 536 L332 478 L440 494 L552 426 L660 442 L776 364 L888 386 L1004 294 L1116 318 L1238 228 L1344 246 L1440 176 L1440 680 L0 680 Z"
               fill="url(#heroChartFill)"
@@ -352,8 +215,6 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
               stroke="url(#heroChartStroke)"
               strokeWidth="1.5"
             />
-
-            {/* Secondary Yield Curve / Moving Average Dashed Line */}
             <path
               d="M0 584 Q240 540 480 488 T960 356 T1440 232"
               stroke="#BFD5E6"
@@ -361,8 +222,6 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
               strokeWidth="1"
               strokeDasharray="4 6"
             />
-
-            {/* Discreet Data Nodes along the Primary Curve */}
             <g fill="#B99562" fillOpacity="0.38">
               <circle cx="552" cy="426" r="2.5" />
               <circle cx="776" cy="364" r="2.5" />
@@ -383,62 +242,54 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
             <h1 id="home-heading" className="hero-title">
               {home?.headline ||
                 (tr
-                  ? 'Finansal Kararlarda Stratejik Netlik,\nGüncel Piyasa Analizleri ve İleri Düzey Eğitimler.'
-                  : 'Strategic Financial Clarity,\nActionable Macro Insights & Executive Academy.')}
+                  ? 'Rakamların ötesinde,\nbüyük resme bakış.'
+                  : 'Beyond the numbers.\nA broader perspective.')}
             </h1>
 
             <p className="hero-intro">
               {home?.intro ||
                 (tr
-                  ? 'Küresel piyasalarda yönü doğru tayin etmek için derinlikli analizler; şirketiniz için kurumsal finans danışmanlığı; kariyeriniz ve yatırımlarınız için yönetici düzeyinde eğitim programları.'
-                  : 'In-depth research to navigate global financial markets; executive corporate advisory for institutions; rigorous masterclasses designed for decision-makers and investors.')}
+                  ? 'Merhaba, ben Deniz Tören. Küresel ekonomi, finansal piyasalar, kurumsal finans ve kitaplar üzerine bağımsız yazılar, analizler ve kişisel notlar paylaşıyorum.'
+                  : 'I’m Deniz Tören. Here I publish independent essays, market analyses and personal notes on the global economy, financial markets, corporate finance and books.')}
             </p>
 
             <div className="hero-actions">
-              <Link className="button-gold" href={href(locale, 'services')}>
-                {tr ? 'Danışmanlık Hizmetleri' : 'Consulting Services'}
-                <ArrowRight size={17} aria-hidden="true" />
+              <Link className="button-gold" href={href(locale, 'articles')}>
+                <BookOpen size={17} aria-hidden="true" />
+                {tr ? 'Son Yazıları Oku' : 'Read Latest Writing'}
               </Link>
               <Link
                 className="button-secondary-light"
-                href={href(locale, 'education')}
+                href={href(locale, 'about')}
               >
-                <GraduationCap size={17} aria-hidden="true" />
-                {tr ? 'Eğitim Programları' : 'Executive Academy'}
-              </Link>
-              <Link className="hero-text-link" href={href(locale, 'articles')}>
-                {tr ? 'Son Piyasa Analizleri' : 'Latest Market Insights'}
-                <ArrowUpRight size={15} aria-hidden="true" />
+                {t.nav.about}
+                <ArrowRight size={16} aria-hidden="true" />
               </Link>
             </div>
 
             <div className="hero-capabilities">
-              <span className="cap-item">
-                <Building2 size={15} className="cap-icon" aria-hidden="true" />
-                {tr ? 'Kurumsal Danışmanlık' : 'Corporate Advisory'}
-              </span>
+              <Link href={href(locale, 'services')} className="cap-link">
+                {tr ? 'Danışmanlık Hizmetleri' : 'Advisory Services'}
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
               <span className="cap-sep" aria-hidden="true">
                 ·
               </span>
-              <span className="cap-item">
-                <GraduationCap
-                  size={15}
-                  className="cap-icon"
-                  aria-hidden="true"
-                />
+              <Link href={href(locale, 'education')} className="cap-link">
                 {tr ? 'Finans Akademisi' : 'Finance Academy'}
-              </span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
               <span className="cap-sep" aria-hidden="true">
                 ·
               </span>
-              <span className="cap-item">
-                <TrendingUp size={15} className="cap-icon" aria-hidden="true" />
-                {tr ? 'Makro & Piyasa Yayını' : 'Macro Research'}
-              </span>
+              <Link href={href(locale, 'contact')} className="cap-link">
+                {t.nav.contact}
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </Link>
             </div>
           </EditorialIntro>
 
-          {/* Right Column: Portrait or Architectural Guilloche Monogram Plate */}
+          {/* Right Column: Author Portrait or Personal Author & Latest Issue Card */}
           <div className="hero-visual-column">
             {portrait ? (
               <figure className="portrait-frame">
@@ -454,14 +305,13 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                   <strong>Deniz Tören</strong>
                   <span>
                     {tr
-                      ? 'Finansal Danışman & Yazar'
-                      : 'Financial Advisor & Writer'}
+                      ? 'Finans · Piyasalar · Perspektifler'
+                      : 'Finance · Markets · Perspectives'}
                   </span>
                 </figcaption>
               </figure>
             ) : (
               <div className="dossier-plate">
-                {/* Subtle Guilloche Financial Engraving SVG */}
                 <svg
                   className="dossier-guilloche"
                   viewBox="0 0 400 400"
@@ -514,379 +364,56 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                     <strong>Deniz Tören</strong>
                     <span>
                       {tr
-                        ? 'Danışmanlık · Akademi · Yayın'
-                        : 'Advisory · Academy · Research'}
+                        ? 'Finans · Piyasalar · Perspektifler'
+                        : 'Finance · Markets · Perspectives'}
                     </span>
                   </div>
                 </div>
 
-                <nav
-                  className="dossier-index"
-                  aria-label={tr ? 'Hızlı erişim' : 'Quick navigation'}
-                >
-                  <Link href={href(locale, 'services')} className="dossier-row">
-                    <div>
-                      <span className="dossier-row-title">
-                        {tr
-                          ? 'Kurumsal Finans & Risk'
-                          : 'Corporate Finance & Risk'}
-                      </span>
-                      <span className="dossier-row-sub">
-                        {tr
-                          ? 'Sermaye yapısı, hazine ve C-level karar desteği'
-                          : 'Capital structure, treasury & boardroom counsel'}
-                      </span>
-                    </div>
-                    <ArrowRight size={16} aria-hidden="true" />
-                  </Link>
+                {featured ? (
+                  <div className="author-latest-box">
+                    <span className="author-latest-meta">
+                      {tr ? 'Son Yayın' : 'Latest Issue'} ·{' '}
+                      {categoryNames[locale][featured.entry.category]}
+                    </span>
+                    <Link
+                      href={storyHref(featured)}
+                      className="author-latest-title"
+                    >
+                      {featured.entry.title}
+                    </Link>
+                    <p className="author-latest-excerpt">
+                      {featured.entry.excerpt}
+                    </p>
+                    <Link
+                      href={storyHref(featured)}
+                      className="author-latest-read"
+                    >
+                      <span>{tr ? 'Yazıyı Oku' : 'Read Essay'}</span>
+                      <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  </div>
+                ) : null}
 
-                  <Link href={href(locale, 'education')} className="dossier-row">
-                    <div>
-                      <span className="dossier-row-title">
-                        {tr
-                          ? 'Yönetici Finans Akademisi'
-                          : 'Executive Finance Academy'}
-                      </span>
-                      <span className="dossier-row-sub">
-                        {tr
-                          ? 'Canlı makroekonomi, değerleme ve kurum içi atölyeler'
-                          : 'Live macroeconomics, valuation & corporate cohorts'}
-                      </span>
-                    </div>
-                    <ArrowRight size={16} aria-hidden="true" />
+                <div className="author-plate-footer">
+                  <Link href={href(locale, 'about')}>
+                    {tr ? 'Yazar Hakkında' : 'About the Author'}
+                    <ArrowUpRight size={14} aria-hidden="true" />
                   </Link>
-
-                  <Link href={href(locale, 'articles')} className="dossier-row">
-                    <div>
-                      <span className="dossier-row-title">
-                        {tr
-                          ? 'Güncel Piyasa Analizleri'
-                          : 'Market Analysis & News'}
-                      </span>
-                      <span className="dossier-row-sub">
-                        {tr
-                          ? 'Merkez bankaları, küresel likidite ve strateji notları'
-                          : 'Central banks, global liquidity & strategy briefs'}
-                      </span>
-                    </div>
-                    <ArrowRight size={16} aria-hidden="true" />
+                  <Link href={href(locale, 'articles')}>
+                    {tr ? 'Tüm Arşiv' : 'Full Archive'}
+                    <ArrowUpRight size={14} aria-hidden="true" />
                   </Link>
-                </nav>
+                </div>
               </div>
             )}
           </div>
         </div>
       </section>
 
-      {/* 2. HİZMETLER — STICKY CONSULTING PRACTICE ARCHITECTURE (WHITE SURFACE) */}
+      {/* 2. BLOG & EDITORIAL FEED — IMMEDIATELY BELOW HERO (CRISP WHITE SURFACE) */}
       <section
-        className="practice-section"
-        id="services"
-        aria-labelledby="services-heading"
-      >
-        <div className="practice-layout container">
-          <div className="practice-sticky-lead">
-            <h2 id="services-heading" className="section-heading-serif">
-              {tr
-                ? 'Karmaşık Finansal Kararlarınızda Güvenilir Stratejik Ortaklık'
-                : 'Trusted Strategic Partnership for High-Stakes Financial Decisions'}
-            </h2>
-            <p className="section-lead-text">
-              {home?.servicesIntro ||
-                (tr
-                  ? 'Şirketinizin sermaye yapısından kur risklerine, yatırım kararlarından yönetim kurulu stratejilerine kadar bağımsız ve ölçülebilir finansal rehberlik.'
-                  : 'Independent, measurable guidance spanning capital allocation, currency exposure, investment valuation and boardroom foresight.')}
-            </p>
-            <div className="practice-lead-cta">
-              <Link className="button-navy" href={href(locale, 'contact')}>
-                {tr ? 'Gizlilik Esaslı Ön Görüşme' : 'Book Confidential Call'}
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <span className="practice-lead-note">
-                {tr
-                  ? 'Kurumlara ve üst düzey yöneticilere özel çalışma modeli'
-                  : 'Tailored engagements for enterprises & C-suite leaders'}
-              </span>
-            </div>
-          </div>
-
-          <div className="practice-list">
-            {services.map((service, index) => {
-              const deliverables =
-                'deliverables' in service && Array.isArray(service.deliverables)
-                  ? service.deliverables
-                  : (defaultServices[index % defaultServices.length]
-                      ?.deliverables ?? []);
-              const tag =
-                'tag' in service && typeof service.tag === 'string'
-                  ? service.tag
-                  : (defaultServices[index % defaultServices.length]?.tag ??
-                    (tr ? 'Danışmanlık' : 'Advisory'));
-              const actionText =
-                'actionText' in service && typeof service.actionText === 'string'
-                  ? service.actionText
-                  : tr
-                    ? 'Görüşme Talep Edin'
-                    : 'Request Consultation';
-              const isFlagship = index === 0;
-
-              return (
-                <article
-                  key={service.title}
-                  className={`practice-item${isFlagship ? ' practice-item-flagship' : ''}`}
-                >
-                  <div className="practice-item-head">
-                    <span className="practice-tag">{tag}</span>
-                  </div>
-                  <h3 className="practice-item-title">{service.title}</h3>
-                  <p className="practice-item-desc">{service.description}</p>
-
-                  <ul className="practice-deliverables">
-                    {deliverables.map((item) => (
-                      <li key={item}>
-                        <Check
-                          size={15}
-                          className="practice-check"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link
-                    className="practice-action-link"
-                    href={`${href(locale, 'contact')}?service=${encodeURIComponent(service.title)}`}
-                  >
-                    <span>{actionText}</span>
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* 3. FİNANS AKADEMİSİ — FLAGSHIP + 2-UP SHOWCASE (DEEP NAVY SURFACE) */}
-      <section
-        className="academy-section"
-        id="education"
-        aria-labelledby="education-heading"
-      >
-        <div className="container">
-          <div className="academy-header">
-            <h2 id="education-heading" className="section-heading-serif light">
-              {home?.educationTitle ||
-                (tr
-                  ? 'Karar Vericiler ve Profesyoneller İçin İleri Düzey Finans Programları'
-                  : 'Executive Finance Programmes for Leaders & Investors')}
-            </h2>
-            <p className="section-lead-text light">
-              {home?.educationIntro ||
-                (tr
-                  ? 'Teoriden uzak, doğrudan gerçek piyasa verileri, bilanço analizleri ve canlı vaka simülasyonlarıyla zenginleştirilmiş uygulamalı eğitimler.'
-                  : 'Rigorous masterclasses grounded in real market dynamics, balance sheet forensics, and live scenario simulations.')}
-            </p>
-          </div>
-
-          {/* Flagship Masterclass Full-Width Feature */}
-          {flagshipCourse ? (
-            <article className="academy-flagship">
-              <div className="flagship-main">
-                <div className="course-meta-row">
-                  <span className="course-pill-gold">
-                    {'tag' in flagshipCourse &&
-                    typeof flagshipCourse.tag === 'string'
-                      ? flagshipCourse.tag
-                      : tr
-                        ? 'Yeni Dönem · Canlı'
-                        : 'New Cohort · Live'}
-                  </span>
-                  <span className="course-meta-chip">
-                    <Clock size={14} aria-hidden="true" />
-                    {'duration' in flagshipCourse &&
-                    typeof flagshipCourse.duration === 'string'
-                      ? flagshipCourse.duration
-                      : '4 Hafta · 16 Saat'}
-                  </span>
-                </div>
-
-                <h3 className="flagship-title">{flagshipCourse.title}</h3>
-                <p className="flagship-desc">{flagshipCourse.description}</p>
-
-                <div className="flagship-audience">
-                  <Users size={15} className="gold-icon" aria-hidden="true" />
-                  <span>
-                    {'targetAudience' in flagshipCourse &&
-                    typeof flagshipCourse.targetAudience === 'string'
-                      ? flagshipCourse.targetAudience
-                      : tr
-                        ? 'Yatırımcılar, Finans Yöneticileri, Analistler'
-                        : 'Investors, Finance Directors, Analysts'}
-                  </span>
-                </div>
-
-                <div className="flagship-actions">
-                  <Link
-                    className="button-gold"
-                    href={`${href(locale, 'contact')}?course=${encodeURIComponent(flagshipCourse.title)}`}
-                  >
-                    {'actionText' in flagshipCourse &&
-                    typeof flagshipCourse.actionText === 'string'
-                      ? flagshipCourse.actionText
-                      : tr
-                        ? 'Müfredatı Gör & Ön Kayıt Ol'
-                        : 'View Syllabus & Register'}
-                    <ArrowUpRight size={17} aria-hidden="true" />
-                  </Link>
-                  <Link
-                    className="academy-secondary-link"
-                    href={`${href(locale, 'contact')}?course=${encodeURIComponent(flagshipCourse.title)}&intent=syllabus`}
-                  >
-                    <BookOpen size={15} aria-hidden="true" />
-                    {tr ? 'Örnek Müfredat Talep Et' : 'Request Sample Syllabus'}
-                  </Link>
-                </div>
-              </div>
-
-              <div className="flagship-syllabus">
-                <h4 className="syllabus-heading">
-                  {tr ? 'Program Kapsamı ve Modüller' : 'Programme Curriculum'}
-                </h4>
-                <ul className="syllabus-list">
-                  {(
-                    ('curriculum' in flagshipCourse &&
-                    Array.isArray(flagshipCourse.curriculum)
-                      ? flagshipCourse.curriculum
-                      : defaultCourses[0].curriculum) ?? []
-                  ).map((topic) => (
-                    <li key={topic}>
-                      <Check
-                        size={16}
-                        className="gold-icon"
-                        aria-hidden="true"
-                      />
-                      <span>{topic}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </article>
-          ) : null}
-
-          {/* Secondary Two Courses Split */}
-          {secondaryCourses.length ? (
-            <div className="academy-secondary-grid">
-              {secondaryCourses.map((course, idx) => {
-                const fallback =
-                  defaultCourses[(idx + 1) % defaultCourses.length];
-                const curriculum =
-                  'curriculum' in course && Array.isArray(course.curriculum)
-                    ? course.curriculum
-                    : fallback.curriculum;
-                const tag =
-                  'tag' in course && typeof course.tag === 'string'
-                    ? course.tag
-                    : fallback.tag;
-                const duration =
-                  'duration' in course && typeof course.duration === 'string'
-                    ? course.duration
-                    : fallback.duration;
-                const audience =
-                  'targetAudience' in course &&
-                  typeof course.targetAudience === 'string'
-                    ? course.targetAudience
-                    : fallback.targetAudience;
-                const actionText =
-                  'actionText' in course &&
-                  typeof course.actionText === 'string'
-                    ? course.actionText
-                    : fallback.actionText;
-
-                return (
-                  <article key={course.title} className="academy-course-item">
-                    <div className="course-meta-row">
-                      <span className="course-pill-subtle">{tag}</span>
-                      <span className="course-meta-chip">
-                        <Clock size={13} aria-hidden="true" />
-                        {duration}
-                      </span>
-                    </div>
-
-                    <h3 className="secondary-course-title">{course.title}</h3>
-                    <p className="secondary-course-desc">
-                      {course.description}
-                    </p>
-
-                    <div className="secondary-course-audience">
-                      <Users
-                        size={14}
-                        className="gold-icon"
-                        aria-hidden="true"
-                      />
-                      <span>{audience}</span>
-                    </div>
-
-                    <ul className="secondary-syllabus-list">
-                      {curriculum.map((topic) => (
-                        <li key={topic}>
-                          <Check
-                            size={15}
-                            className="gold-icon"
-                            aria-hidden="true"
-                          />
-                          <span>{topic}</span>
-                        </li>
-                      ))}
-                    </ul>
-
-                    <Link
-                      className="secondary-course-cta"
-                      href={`${href(locale, 'contact')}?course=${encodeURIComponent(course.title)}`}
-                    >
-                      <span>{actionText}</span>
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                    </Link>
-                  </article>
-                );
-              })}
-            </div>
-          ) : null}
-
-          {/* Academy Guarantee Bar */}
-          <div className="academy-trust-bar">
-            <div className="trust-item">
-              <ShieldCheck size={18} className="gold-icon" aria-hidden="true" />
-              <span>
-                {tr
-                  ? 'Deniz Tören Onaylı Katılım Sertifikası'
-                  : 'Verified Certificate of Completion'}
-              </span>
-            </div>
-            <div className="trust-item">
-              <Layers size={18} className="gold-icon" aria-hidden="true" />
-              <span>
-                {tr
-                  ? 'Gerçek Vaka Analizleri & Excel Modelleri'
-                  : 'Real Case Studies & Excel Models'}
-              </span>
-            </div>
-            <div className="trust-item">
-              <Users size={18} className="gold-icon" aria-hidden="true" />
-              <span>
-                {tr
-                  ? 'Canlı Soru-Cevap & Doğrudan Etkileşim'
-                  : 'Live Q&A & Direct Instructor Access'}
-              </span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. GÜNCEL HABERLER & ANALİZLER — ASYMMETRIC EDITORIAL JOURNAL (IVORY SURFACE) */}
-      <section
-        className="journal-editorial-section"
+        className="journal-editorial-section on-white"
         id="news"
         aria-labelledby="news-heading"
       >
@@ -894,9 +421,7 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
           <div className="editorial-section-header">
             <div>
               <h2 id="news-heading" className="section-heading-serif">
-                {tr
-                  ? 'Haberler, Piyasa Yorumları ve Analizler'
-                  : 'News, Market Commentary & Analysis'}
+                {tr ? 'Yazılar ve Piyasa Notları' : 'Essays & Market Notes'}
               </h2>
               <div className="category-filter-row">
                 {(
@@ -905,6 +430,7 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                     'corporate-finance',
                     'perspectives',
                     'book-notes',
+                    'financial-literacy',
                   ] as const
                 ).map((cat) => (
                   <Link
@@ -918,7 +444,7 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
               </div>
             </div>
             <Link className="archive-inline-link" href={href(locale, 'articles')}>
-              <span>{tr ? 'Tüm Yazı Arşivi' : 'Full Archive'}</span>
+              <span>{t.allArticles}</span>
               <ArrowUpRight size={17} aria-hidden="true" />
             </Link>
           </div>
@@ -976,20 +502,20 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                     href={storyHref(featured)}
                   >
                     <span>
-                      {tr ? 'Analizin Tamamını Oku' : 'Read Full Analysis'}
+                      {tr ? 'Yazının Tamamını Oku' : 'Read Full Essay'}
                     </span>
                     <ArrowRight size={16} aria-hidden="true" />
                   </Link>
                 </div>
               </article>
 
-              {/* Right 38%: Scannable Briefing Rail (FT Style) */}
+              {/* Right 38%: Scannable Recent Essays Rail */}
               <div className="editorial-briefing-rail">
                 <div className="briefing-rail-header">
-                  <span>{tr ? 'Güncel Notlar' : 'Latest Dispatches'}</span>
+                  <span>{tr ? 'Son Yazılar' : 'Recent Essays'}</span>
                 </div>
                 <div className="briefing-list">
-                  {latest.map((post) => (
+                  {railPosts.map((post) => (
                     <article key={post.slug} className="briefing-item">
                       <div className="editorial-meta-line compact">
                         <span className="editorial-cat-label">
@@ -1015,49 +541,170 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
               <p>{t.noArticlesText}</p>
             </div>
           )}
+
+          {/* Extra Reading Row if more essays exist */}
+          {morePosts.length ? (
+            <div className="more-essays-row">
+              {morePosts.map((post) => (
+                <article key={post.slug} className="more-essay-item">
+                  <div className="editorial-meta-line compact">
+                    <span className="editorial-cat-label">
+                      {categoryNames[locale][post.entry.category]}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {post.entry.estimatedReadingMinutes} {t.min}
+                    </span>
+                  </div>
+                  <h4>
+                    <Link href={storyHref(post)}>{post.entry.title}</Link>
+                  </h4>
+                  <p>{post.entry.excerpt}</p>
+                </article>
+              ))}
+            </div>
+          ) : null}
         </div>
       </section>
 
-      {/* 5. EDITORIAL PERSPECTIVE (CRISP WHITE SURFACE) */}
+      {/* 3. HAKKIMDA & EDİTORYAL YAKLAŞIM — PERSONAL AUTHOR BAND (WARM IVORY SURFACE) */}
       <section
-        className="perspective-band"
-        aria-labelledby="perspective-heading"
+        className="author-about-band"
+        aria-labelledby="about-home-heading"
       >
-        <div className="container perspective-band-inner">
-          <blockquote className="perspective-statement">
-            <h2 id="perspective-heading">
+        <div className="container author-about-grid">
+          <div className="author-about-story">
+            <h2 id="about-home-heading" className="section-heading-serif">
+              {tr ? 'Hakkımda ve Yazı Odağım' : 'About Me & What I Write'}
+            </h2>
+            <blockquote className="author-pullquote">
               {tr
                 ? '“Veriyi bağlamıyla okumak, farklı olasılıkları birlikte düşünmek ve büyük resmi gözden kaçırmamak.”'
-                : '“Reading data in context, considering possibilities together, and never losing sight of the bigger picture.”'}
-            </h2>
-            <footer>— Deniz Tören</footer>
-          </blockquote>
-
-          <div className="perspective-copy">
-            <p>
+                : '“Reading data in context, weighing competing possibilities and never losing sight of the broader picture.”'}
+            </blockquote>
+            <p className="author-bio-paragraph">
               {home?.editorialNote ||
                 (tr
-                  ? 'Finansı karmaşık terminolojiden arındırarak stratejik değere dönüştürmek, kararlarınızda rasyonel ve sağlam bir zemin inşa etmek bu yayının ve danışmanlık anlayışımın temelidir.'
-                  : 'Transforming finance from opaque jargon into actionable strategic value and building a rational foundation for your decisions is the bedrock of this advisory.')}
+                  ? 'Bu sitede küresel ekonomideki büyük kırılmaları, merkez bankası politikalarını, kurumsal finans kararlarını ve okuduğum kitaplardan çıkan fikirleri sade ve anlaşılır bir dille paylaşıyorum.'
+                  : 'On this site I share clear, independent essays on macroeconomic shifts, central bank regimes, corporate finance decisions and ideas drawn from books.')}
             </p>
             <div className="perspective-links">
               <Link className="button-navy" href={href(locale, 'about')}>
-                {tr ? 'Deniz Tören Hakkında' : 'About Deniz Tören'}
+                {tr ? 'Hakkımda Sayfasına Git' : 'Read More About Me'}
                 <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link
                 className="text-secondary-link"
                 href={href(locale, 'contact')}
               >
-                {tr ? 'İletişime Geçin' : 'Get in Touch'}
+                {tr ? 'Doğrudan İletişim' : 'Get in Touch'}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             </div>
           </div>
+
+          <aside className="author-topics-card">
+            <h3>{tr ? 'Bu Yayında Neler Var?' : 'Themes I Cover'}</h3>
+            <ul>
+              {focusAreas.map((topic) => (
+                <li key={topic}>
+                  <Check
+                    size={15}
+                    className="practice-check"
+                    aria-hidden="true"
+                  />
+                  <span>{topic}</span>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
-      {/* 6. MEDIA (IF AVAILABLE) */}
+      {/* 4. DANIŞMANLIK & EĞİTİMLER — REFINED 2-COLUMN SUPPORTING BAND (WHITE SURFACE) */}
+      <section
+        className="work-learn-band"
+        aria-labelledby="work-learn-heading"
+      >
+        <div className="container">
+          <div className="work-learn-header">
+            <h2 id="work-learn-heading" className="section-heading-serif">
+              {tr ? 'Birlikte Çalışmak ve Öğrenmek' : 'Work & Learn Together'}
+            </h2>
+            <p className="section-lead-text">
+              {tr
+                ? 'Yazıların yanı sıra kurumlara finansal danışmanlık veriyor, yöneticiler ve yatırımcılar için uygulamalı eğitim programları düzenliyorum.'
+                : 'Alongside writing, I advise enterprises on corporate finance and lead applied executive finance programmes.'}
+            </p>
+          </div>
+
+          <div className="work-learn-grid">
+            {/* Consulting Card */}
+            <article className="work-learn-card light-card">
+              <div className="wl-card-top">
+                <Building2 size={20} className="gold-icon" aria-hidden="true" />
+                <span>{tr ? 'Danışmanlık' : 'Advisory'}</span>
+              </div>
+              <h3>{tr ? 'Kurumsal Finans Hizmetleri' : 'Corporate Advisory'}</h3>
+              <p>
+                {home?.servicesIntro ||
+                  (tr
+                    ? 'Sermaye yapısı, kurumsal hazine, risk yönetimi ve yönetim kurulu karar süreçlerinde bağımsız danışmanlık.'
+                    : 'Independent counsel on capital structure, corporate treasury, risk management and boardroom decisions.')}
+              </p>
+              <ul className="wl-list">
+                {serviceTitles.slice(0, 3).map((title) => (
+                  <li key={title}>
+                    <Check
+                      size={15}
+                      className="practice-check"
+                      aria-hidden="true"
+                    />
+                    <span>{title}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link className="practice-action-link" href={href(locale, 'services')}>
+                <span>{tr ? 'Hizmetleri İncele' : 'Explore Services'}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </article>
+
+            {/* Academy Card */}
+            <article className="work-learn-card dark-card">
+              <div className="wl-card-top">
+                <GraduationCap
+                  size={20}
+                  className="gold-icon"
+                  aria-hidden="true"
+                />
+                <span>{tr ? 'Akademi' : 'Academy'}</span>
+              </div>
+              <h3>{tr ? 'Finans Eğitimleri & Masterclass' : 'Executive Programmes'}</h3>
+              <p>
+                {home?.educationIntro ||
+                  (tr
+                    ? 'Gerçek piyasa verileri ve bilanço vakalarıyla makroekonomi, şirket değerleme ve kurum içi finans atölyeleri.'
+                    : 'Applied masterclasses in macroeconomics, corporate valuation and custom in-house finance workshops.')}
+              </p>
+              <ul className="wl-list">
+                {courseTitles.slice(0, 3).map((title) => (
+                  <li key={title}>
+                    <Check size={15} className="gold-icon" aria-hidden="true" />
+                    <span>{title}</span>
+                  </li>
+                ))}
+              </ul>
+              <Link className="button-gold" href={href(locale, 'education')}>
+                <span>{tr ? 'Eğitim Programlarını Gör' : 'View Programmes'}</span>
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. MEDIA (IF AVAILABLE) */}
       {media[0] ? (
         <section
           className="executive-media-section container"
@@ -1090,7 +737,7 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
         </section>
       ) : null}
 
-      {/* 7. NEWSLETTER DISPATCH */}
+      {/* 6. NEWSLETTER DISPATCH */}
       {newsletter ? <Newsletter locale={locale} url={newsletter} /> : null}
     </div>
   );

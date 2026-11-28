@@ -1672,3 +1672,297 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* --------------------------------------------------------------------------
+   9. PERSONAL BLOG & AUTHOR-FIRST HOMEPAGE STYLES
+   -------------------------------------------------------------------------- */
+.cap-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #cad9e8;
+  font-weight: 500;
+  transition: color 150ms ease;
+}
+.cap-link:hover {
+  color: var(--color-gold);
+}
+
+/* Author Latest Issue inside Hero Plate */
+.author-latest-box {
+  position: relative;
+  padding-block: 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.author-latest-meta {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-gold);
+  margin-bottom: 8px;
+}
+.author-latest-title {
+  display: block;
+  font-family: var(--font-source-serif), serif;
+  font-size: 21px;
+  line-height: 1.25;
+  font-weight: 500;
+  color: var(--color-white);
+  margin-bottom: 10px;
+  transition: color 150ms ease;
+}
+.author-latest-title:hover {
+  color: #e6c99e;
+}
+.author-latest-excerpt {
+  font-size: 13.5px;
+  line-height: 1.62;
+  color: #bfd3e4;
+  margin: 0 0 16px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.author-latest-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #e6c99e;
+}
+.author-latest-read svg {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.author-latest-read:hover svg {
+  transform: translateX(4px);
+}
+.author-plate-footer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 16px;
+}
+.author-plate-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #c5d6e6;
+  transition: color 150ms ease;
+}
+.author-plate-footer a:hover {
+  color: var(--color-gold);
+}
+
+/* Blog Section on Crisp White */
+.journal-editorial-section.on-white {
+  background: var(--color-white);
+}
+.journal-editorial-section.on-white .cat-link-pill {
+  background: var(--color-ivory);
+}
+.journal-editorial-section.on-white .cat-link-pill:hover {
+  background: var(--color-navy);
+  color: var(--color-white);
+}
+
+/* Extra Reading Row */
+.more-essays-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 52px;
+  padding-top: 40px;
+  border-top: 1px solid var(--color-border);
+}
+.more-essay-item h4 {
+  font-family: var(--font-source-serif), serif;
+  font-size: 20px;
+  line-height: 1.28;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin: 0 0 8px;
+}
+.more-essay-item h4 a:hover {
+  color: #825e2b;
+}
+.more-essay-item p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--color-muted);
+  margin: 0;
+}
+
+/* About Me Homepage Band (Warm Ivory) */
+.author-about-band {
+  background: var(--color-ivory);
+  border-bottom: 1px solid var(--color-border);
+  padding-block: 96px;
+}
+.author-about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 68px;
+  align-items: center;
+}
+.author-pullquote {
+  font-family: var(--font-source-serif), serif;
+  font-size: clamp(22px, 2.3vw, 28px);
+  line-height: 1.38;
+  font-style: italic;
+  color: var(--color-navy);
+  margin: 0 0 20px;
+  max-width: 44ch;
+}
+.author-bio-paragraph {
+  font-size: 16.5px;
+  line-height: 1.78;
+  color: var(--color-slate);
+  max-width: 58ch;
+  margin: 0 0 30px;
+}
+.author-topics-card {
+  padding: 36px 34px;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+}
+.author-topics-card h3 {
+  font-family: var(--font-source-serif), serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--color-navy);
+  margin: 0 0 20px;
+}
+.author-topics-card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.author-topics-card li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--color-ink);
+}
+
+/* Supporting Work & Learn 2-Column Band (White Surface) */
+.work-learn-band {
+  background: var(--color-white);
+  padding-block: 92px;
+}
+.work-learn-header {
+  max-width: 680px;
+  margin-bottom: 44px;
+}
+.work-learn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+.work-learn-card {
+  display: flex;
+  flex-direction: column;
+  padding: 40px 38px;
+  border-radius: 12px;
+}
+.work-learn-card.light-card {
+  background: var(--color-ivory);
+  border: 1px solid #dfd8ca;
+  color: var(--color-ink);
+}
+.work-learn-card.dark-card {
+  background: #132237;
+  border: 1px solid rgba(185, 149, 98, 0.32);
+  color: var(--color-white);
+}
+.wl-card-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #825e2b;
+  margin-bottom: 14px;
+}
+.work-learn-card.dark-card .wl-card-top {
+  color: var(--color-gold);
+}
+.work-learn-card h3 {
+  font-family: var(--font-source-serif), serif;
+  font-size: 27px;
+  line-height: 1.2;
+  font-weight: 500;
+  margin: 0 0 12px;
+  color: var(--color-navy);
+}
+.work-learn-card.dark-card h3 {
+  color: var(--color-white);
+}
+.work-learn-card p {
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--color-slate);
+  margin: 0 0 22px;
+}
+.work-learn-card.dark-card p {
+  color: #c5d6e6;
+}
+.wl-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-grow: 1;
+}
+.wl-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.work-learn-card.dark-card .wl-list li {
+  color: #e2ebf4;
+}
+.work-learn-card .practice-action-link {
+  align-self: flex-start;
+}
+.work-learn-card .button-gold {
+  align-self: flex-start;
+}
+
+@media (max-width: 900px) {
+  .author-about-grid,
+  .work-learn-grid,
+  .more-essays-row {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .author-about-band,
+  .work-learn-band {
+    padding-block: 64px;
+  }
+  .work-learn-card,
+  .author-topics-card {
+    padding: 28px 22px;
+  }
+}
