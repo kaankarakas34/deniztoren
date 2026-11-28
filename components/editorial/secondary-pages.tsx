@@ -5,8 +5,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
+  Briefcase,
   Check,
-  Linkedin,
   Mail,
   TrendingUp,
 } from 'lucide-react';
@@ -170,7 +170,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Linkedin size={15} aria-hidden="true" />
+                <Briefcase size={15} aria-hidden="true" />
                 LinkedIn
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
@@ -276,7 +276,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
               rel="noopener noreferrer"
               className="bridge-link-row"
             >
-              <Linkedin size={20} className="gold-icon" aria-hidden="true" />
+              <Briefcase size={20} className="gold-icon" aria-hidden="true" />
               <div>
                 <strong>LinkedIn</strong>
                 <span>
