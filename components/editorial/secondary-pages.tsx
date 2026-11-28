@@ -121,24 +121,195 @@ export async function AboutPage({ locale }: { locale: Locale }) {
     ? prepareDocument((await about.biography()).node)
     : undefined;
   const portrait = about?.portrait || home?.heroPortrait;
-  const portraitAlt = about?.portraitAlt || home?.heroPortraitAlt || 'Deniz Tören';
+  const portraitAlt =
+    about?.portraitAlt || home?.heroPortraitAlt || 'Deniz Tören';
   const competenciesId = tr ? 'yetkinliklerim' : 'competencies';
 
-  const focusAreas = about?.expertise?.length
+  const competencies = about?.expertise?.length
     ? about.expertise
     : tr
       ? [
-          'Küresel Makroekonomi ve Merkez Bankası Politikaları',
-          'Kurumsal Finans, Sermaye Yapısı ve Şirket Değerleme',
-          'Finansal Piyasalar, Likidite ve Risk Analizi',
-          'Finansal Okuryazarlık ve Stratejik Perspektif',
+          'Ticari ve Kurumsal Krediler (Commercial & Corporate Credits)',
+          'Kurumsal Finans (Corporate Finance)',
+          'Proje Finansmanı (Project Finance)',
+          'Nakit Yönetimi ve Hazine (Cash Management & Treasury)',
+          'Sendikasyon Kredileri ve Tahvil İhracı',
+          'Uluslararası Finans ve Dış Ticaret Finansmanı',
+          'Murabaha İşlemleri',
+          'Finansal Analiz, Raporlama ve Kredi Analizi',
+          'Risk Yönetimi ve Stratejik Karar Alma',
+          'Ekip Liderliği ve Organizasyonel Yönetim',
         ]
       : [
-          'Global Macroeconomics & Central Bank Policy Regimes',
-          'Corporate Finance, Capital Structure & Valuation',
-          'Financial Markets, Liquidity & Risk Analysis',
-          'Financial Literacy & Strategic Perspective',
+          'Commercial & Corporate Credits',
+          'Corporate Finance',
+          'Project Finance',
+          'Cash Management & Treasury',
+          'Syndication Loans & Bond Issuance',
+          'International Finance & Trade Finance',
+          'Murabaha Transactions',
+          'Financial Analysis, Reporting & Credit Analysis',
+          'Risk Management & Strategic Decision-Making',
+          'Team Management & Organizational Leadership',
         ];
+
+  const experiences = tr
+    ? [
+        {
+          company: 'Nurol İnşaat ve Ticaret A.Ş.',
+          period: 'Tem 2023 – Günümüz · İstanbul',
+          roles: [
+            {
+              title: 'Finance Manager Overseas Projects',
+              dates: 'Nis 2025 – Günümüz',
+              summary:
+                'Körfez piyasasından sağlanan 5 yıl vadeli, 300 Milyon ABD Doları tutarındaki sendikasyon finansmanı işleminde kilit rol üstlendi.',
+            },
+            {
+              title: 'Assistant Manager Finance',
+              dates: 'Tem 2023 – May 2025',
+              summary:
+                '250 Milyon ABD Doları tutarındaki tahvil ihracı sürecini yönetti; CFO ofisi için özel finansal stratejiler geliştirdi ve yurt dışı şubeler dahil 10 kişilik ekip için kapsamlı eğitim programı oluşturdu.',
+            },
+          ],
+        },
+        {
+          company: 'A&T BANK',
+          period: 'Eyl 2017 – Tem 2023 · İstanbul',
+          roles: [
+            {
+              title: 'Corporate and Commercial Credits Supervisor',
+              dates: 'Eyl 2017 – Tem 2023',
+              summary:
+                'Büyük kurumsal müşterilerin C-level yöneticileriyle stratejik iş ortaklıkları kurarak 10 Milyar TL’yi aşan nakdi ve gayrinakdi kredi hacmini yönetti.',
+            },
+          ],
+        },
+        {
+          company: 'Kuveyt Türk Katılım Bankası',
+          period: 'Haz 2013 – Şub 2017 · Kocaeli & İstanbul',
+          roles: [
+            {
+              title: 'Commercial Credits Supervisor',
+              dates: 'Kas 2014 – Şub 2017',
+              summary:
+                '112 ticari şube ile 3 Milyar TL’yi aşan nakdi kredi hacmini yönetti; iç müşteri memnuniyeti anketinde 2 yıl üst üste birincilik elde etti.',
+            },
+            {
+              title: 'Financial Analyst',
+              dates: 'Haz 2013 – Kas 2014',
+              summary:
+                'Finansal tablo analizi, genel kabul görmüş muhasebe ilkeleri (GAAP) ve nakit akışı analizleri yürüttü.',
+            },
+          ],
+        },
+      ]
+    : [
+        {
+          company: 'Nurol Construction and Trading Co. Inc.',
+          period: 'Jul 2023 – Present · Istanbul',
+          roles: [
+            {
+              title: 'Finance Manager Overseas Projects',
+              dates: 'Apr 2025 – Present',
+              summary:
+                'Played a major role in the execution of a 5-year USD 300 Million Syndicated Financing Facility from the Gulf market.',
+            },
+            {
+              title: 'Assistant Manager Finance',
+              dates: 'Jul 2023 – May 2025',
+              summary:
+                'Managed the $250 Million bond issuance process; developed tailored strategies for the CFO and championed a comprehensive training program for a 10-person team including foreign branches.',
+            },
+          ],
+        },
+        {
+          company: 'A&T BANK',
+          period: 'Sep 2017 – Jul 2023 · Istanbul',
+          roles: [
+            {
+              title: 'Corporate and Commercial Credits Supervisor',
+              dates: 'Sep 2017 – Jul 2023',
+              summary:
+                'Established strategic partnerships with C-level executives of major corporate clients, managing a cash and non-cash credit volume exceeding ₺10 Billion.',
+            },
+          ],
+        },
+        {
+          company: 'Kuveyt Turk Participation Bank',
+          period: 'Jun 2013 – Feb 2017 · Kocaeli & Istanbul',
+          roles: [
+            {
+              title: 'Commercial Credits Supervisor',
+              dates: 'Nov 2014 – Feb 2017',
+              summary:
+                'Managed a cash credit volume exceeding ₺3 Billion across 112 commercial branches and ranked first in the internal customer satisfaction survey for 2 consecutive years.',
+            },
+            {
+              title: 'Financial Analyst',
+              dates: 'Jun 2013 – Nov 2014',
+              summary:
+                'Conducted financial statement analysis, GAAP reviews and cash flow modeling.',
+            },
+          ],
+        },
+      ];
+
+  const educations = tr
+    ? [
+        {
+          school: 'International Dublin University',
+          degree: 'Doktora (PhD) — Uluslararası Ticaret ve Finans',
+          dates: 'Tem 2023 – Tem 2027',
+          note: 'Uluslararası ticaret ve finans alanında devam eden doktora çalışması.',
+        },
+        {
+          school: 'Hacettepe Üniversitesi',
+          degree: 'Lisans — Uluslararası İlişkiler',
+          dates: '2006 – 2011 · Not Ortalaması: 3.65',
+          note: 'Bölüm 3.’sü olarak onur derecesiyle mezuniyet; Almanya’da 1 yıl Erasmus programı.',
+        },
+      ]
+    : [
+        {
+          school: 'International Dublin University',
+          degree: 'Doctor of Philosophy (PhD) — International Trade and Finance',
+          dates: 'Jul 2023 – Jul 2027',
+          note: 'Ongoing doctoral research in international trade and finance.',
+        },
+        {
+          school: 'Hacettepe University',
+          degree: 'Bachelor’s Degree — International Relations and Affairs',
+          dates: '2006 – 2011 · GPA: 3.65',
+          note: 'Graduated 3rd in the department with honors; attended a 1-year Erasmus program in Germany.',
+        },
+      ];
+
+  const licenses = tr
+    ? [
+        {
+          title: 'Kurumsal Yönetim Derecelendirme Lisansı',
+          issuer: 'Sermaye Piyasası Kurulu (SPK)',
+          date: 'Aralık 2018',
+        },
+        {
+          title: 'Dış Ticaret Finansmanı (ECA, Türk Eximbank ve KOBİ Kredileri)',
+          issuer: 'Türkiye Bankalar Birliği (TBB)',
+          date: 'Ekim 2019',
+        },
+      ]
+    : [
+        {
+          title: 'Corporate Governance Rating Licence',
+          issuer: 'Capital Markets Board of Türkiye (CMB)',
+          date: 'Dec 2018',
+        },
+        {
+          title: 'Foreign Trade Finance (ECA, Türk Eximbank and SME Credits)',
+          issuer: 'Banks Association of Türkiye (TBB)',
+          date: 'Oct 2019',
+        },
+      ];
 
   return (
     <div className="subpage-shell">
@@ -146,11 +317,16 @@ export async function AboutPage({ locale }: { locale: Locale }) {
         <div className="container about-hero-grid">
           <div className="subpage-hero-copy">
             <h1>Deniz Tören</h1>
+            <p className="about-role-line">
+              {tr
+                ? 'Finance Manager Overseas Projects · Nurol İnşaat · İstanbul, Türkiye'
+                : 'Finance Manager Overseas Projects · Nurol Construction · Istanbul, Türkiye'}
+            </p>
             <p className="subpage-hero-lead">
               {about?.intro ||
                 (tr
-                  ? 'Finansı anlamak, küresel gelişmeleri bağlamıyla yorumlamak ve stratejik kararlarda büyük resmi görmek.'
-                  : 'Understanding finance, interpreting global markets in context and keeping the bigger picture in view.')}
+                  ? 'Kurumsal Krediler · Kurumsal Finans · Proje Finansmanı · Nakit Yönetimi · Sendikasyon Kredileri · Uluslararası Finans · Dış Ticaret Finansmanı · Murabaha · Hazine'
+                  : 'Commercial Credits · Corporate Finance · Project Finance · Cash Management · Syndication Loan · International Finance · Trade Finance · Murabaha Transactions · Treasury')}
             </p>
             <div className="subpage-hero-actions">
               <a className="button-gold" href={`#${competenciesId}`}>
@@ -196,64 +372,172 @@ export async function AboutPage({ locale }: { locale: Locale }) {
         </div>
       </section>
 
+      {/* Biography Section */}
       <section className="subpage-section bg-white">
-        <div className="container about-content-grid">
+        <div className="container about-bio-layout">
           <div className="about-narrative">
-            <h2 className="section-heading-serif">{t.editorial}</h2>
+            <h2 className="section-heading-serif">{t.nav.about}</h2>
             {bio ? (
               <div className="prose">{bio.content}</div>
             ) : (
               <div className="about-prose-stack">
                 <p>
-                  {home?.editorialNote ||
-                    (tr
-                      ? 'Veriyi bağlamıyla okumak, farklı olasılıkları birlikte düşünmek ve büyük resmi gözden kaçırmamak. Bu yayının odağında, finansı karmaşıklıktan arındırıp anlaşılır kılmak var.'
-                      : 'Reading data in context, weighing competing scenarios and never losing sight of the broader picture. Making finance clear and accessible sits at the heart of this publication.')}
+                  {tr
+                    ? '13 yılı aşkın kurumsal krediler ve finans deneyimine sahibim. Finansal analiz ve raporlama, kurumsal krediler, risk yönetimi, nakit yönetimi ve kredi analizi alanlarındaki birikimim; şirketlerin, sektörlerin ve piyasaların güçlü ve kırılgan yönlerini hızla değerlendirmemi sağlıyor.'
+                    : 'I have 13+ years of Corporate Credits and Finance experience. My background across Financial Analysis & Reporting, Corporate Credits, Risk Management, Cash Management and Credit Analysis enables me to rapidly evaluate the strengths and vulnerabilities of companies, sectors and markets.'}
                 </p>
                 <p>
                   {tr
-                    ? 'Bu kişisel yayında küresel ekonomi, finansal piyasalar, kurumsal finans ve kitap notları üzerine bağımsız yazılar ve derinlemesine analizler paylaşıyorum.'
-                    : 'On this personal publication I share independent essays, market analyses and book notes covering the global economy, financial markets and corporate finance.'}
+                    ? 'Bankacılık sektöründeki 10 yıllık kurumsal finans deneyimimin yanı sıra, 2020 yılından bu yana üniversitelerde gönüllü eğitimler veriyor; girişimleri destekleyen sivil toplum kuruluşlarında finans, stratejik karar alma, finansal planlama ve yatırım konularında mentorluk sağlıyorum. Bankacılıktaki bilgi ve birikimimi reel sektöre aktarmak amacıyla 2023 yılında, ENR TOP 250 Uluslararası Müteahhitler listesinde 125. sırada yer alan Nurol İnşaat bünyesine katıldım.'
+                    : 'In addition to 10 years of corporate finance experience in the banking sector, since 2020 I have provided voluntary trainings at universities and advisory on finance, strategic decision-making, financial planning and investment within NGOs supporting startups. In 2023, I transitioned to the construction sector with Nurol Construction—ranked 125th in the TOP 250 International Contractors list—to bring my banking expertise to the real sector.'}
+                </p>
+                <p>
+                  {tr
+                    ? 'Hacettepe Üniversitesi Uluslararası İlişkiler bölümünden bölüm 3.’sü olarak onur derecesiyle mezun oldum ve Almanya’da 1 yıl Erasmus programına katıldım. Temmuz 2023’ten bu yana International Dublin University bünyesinde Uluslararası Ticaret ve Finans doktora (PhD) programına devam ediyorum. Ekip liderliği, finansal piyasalardaki güncel gelişmeler, nakit yönetimi, insan yönetimi ve stratejik karar alma başlıca ilgi alanlarım arasında yer alıyor.'
+                    : 'I hold a Bachelor’s degree in International Relations from Hacettepe University, graduating third in the department with honors, and completed a 1-year Erasmus program in Germany. Since July 2023, I have been pursuing my PhD in International Trade and Finance at International Dublin University. My primary interests include team leadership, financial market developments, cash management, people management and strategic decision-making.'}
                 </p>
               </div>
             )}
           </div>
 
-          <aside
-            className="about-focus-panel"
-            id={competenciesId}
-            aria-labelledby="competencies-heading"
-          >
-            <h3 id="competencies-heading">
-              {tr ? 'Yetkinliklerim ve Odak Alanlarım' : 'Competencies & Focus'}
-            </h3>
-            <ul>
-              {focusAreas.map((item) => (
-                <li key={item} className="competency-item">
-                  <Check
-                    size={15}
-                    className="practice-check"
-                    aria-hidden="true"
-                  />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-            <a
-              className="practice-action-link competencies-linkedin-link"
-              href="https://www.linkedin.com/in/deniztoren/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>
-                {tr ? 'LinkedIn Profilini İncele' : 'View LinkedIn Profile'}
-              </span>
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
+          <aside className="about-highlights-panel">
+            <h3>{tr ? 'Kısa Özet' : 'At a Glance'}</h3>
+            <dl className="profile-facts-list">
+              <div>
+                <dt>{tr ? 'Deneyim' : 'Experience'}</dt>
+                <dd>{tr ? '13+ Yıl Kurumsal Krediler & Finans' : '13+ Years Corporate Credits & Finance'}</dd>
+              </div>
+              <div>
+                <dt>{tr ? 'Mevcut Görev' : 'Current Role'}</dt>
+                <dd>Finance Manager Overseas Projects · Nurol İnşaat</dd>
+              </div>
+              <div>
+                <dt>{tr ? 'Akademik' : 'Academic'}</dt>
+                <dd>{tr ? 'Doktora (PhD) Adayı · Uluslararası Ticaret ve Finans' : 'PhD Candidate · International Trade & Finance'}</dd>
+              </div>
+              <div>
+                <dt>{tr ? 'Gönüllü Katkı' : 'Voluntary Work'}</dt>
+                <dd>{tr ? 'Üniversite Eğitimleri & Startup STK Mentorluğu (2020+)' : 'University Trainings & Startup NGO Mentoring (2020+)'}</dd>
+              </div>
+            </dl>
           </aside>
         </div>
       </section>
 
+      {/* Yetkinliklerim & Lisanslar Section (Ivory Surface) */}
+      <section
+        className="subpage-section bg-ivory"
+        id={competenciesId}
+        aria-labelledby="competencies-heading"
+      >
+        <div className="container">
+          <div className="subpage-section-head">
+            <h2 id="competencies-heading" className="section-heading-serif">
+              {tr ? 'Yetkinliklerim ve Lisanslar' : 'Competencies & Licences'}
+            </h2>
+            <p className="section-lead-text">
+              {tr
+                ? 'Kurumsal bankacılık ve uluslararası proje finansmanı süreçlerinde uzmanlaştığım temel alanlar ve resmi lisanslar.'
+                : 'Core competencies built across corporate banking, international project finance and capital markets licences.'}
+            </p>
+          </div>
+
+          <div className="competencies-split">
+            <div className="competencies-card">
+              <h3>{tr ? 'Temel Yetkinlikler' : 'Core Competencies'}</h3>
+              <ul className="competencies-grid-list">
+                {competencies.map((item) => (
+                  <li key={item} className="competency-item">
+                    <Check
+                      size={15}
+                      className="practice-check"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="competencies-card">
+              <h3>{tr ? 'Lisans ve Sertifikalar' : 'Licences & Certifications'}</h3>
+              <div className="credentials-list">
+                {licenses.map((lic) => (
+                  <div key={lic.title} className="credential-row">
+                    <strong>{lic.title}</strong>
+                    <span>
+                      {lic.issuer} · {lic.date}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <a
+                className="practice-action-link competencies-linkedin-link"
+                href="https://www.linkedin.com/in/deniztoren/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  {tr
+                    ? 'Tüm 6 Lisansı LinkedIn’de Gör'
+                    : 'View All 6 Licences on LinkedIn'}
+                </span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience & Education Section (White Surface) */}
+      <section className="subpage-section bg-white">
+        <div className="container career-education-grid">
+          <div>
+            <h2 className="section-heading-serif">
+              {tr ? 'Kariyer Deneyimi' : 'Experience'}
+            </h2>
+            <div className="career-timeline">
+              {experiences.map((exp) => (
+                <article key={exp.company} className="career-company-block">
+                  <div className="career-company-head">
+                    <h3>{exp.company}</h3>
+                    <span>{exp.period}</span>
+                  </div>
+                  <div className="career-roles-stack">
+                    {exp.roles.map((role) => (
+                      <div key={role.title} className="career-role-item">
+                        <div className="career-role-top">
+                          <strong>{role.title}</strong>
+                          <span>{role.dates}</span>
+                        </div>
+                        <p>{role.summary}</p>
+                      </div>
+                    ))}
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="section-heading-serif">
+              {tr ? 'Eğitim' : 'Education'}
+            </h2>
+            <div className="education-timeline">
+              {educations.map((edu) => (
+                <article key={edu.school} className="education-entry">
+                  <h3>{edu.school}</h3>
+                  <strong>{edu.degree}</strong>
+                  <span className="education-dates">{edu.dates}</span>
+                  <p>{edu.note}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Bottom Bridge */}
       <section className="subpage-section bg-ivory">
         <div className="container">
           <div className="about-bridge-grid">
@@ -281,8 +565,8 @@ export async function AboutPage({ locale }: { locale: Locale }) {
                 <strong>LinkedIn</strong>
                 <span>
                   {tr
-                    ? 'Profesyonel geçmiş, deneyimler ve güncel paylaşımlar'
-                    : 'Professional background, experience and updates'}
+                    ? 'Profesyonel profil, tüm lisanslar ve güncel paylaşımlar'
+                    : 'Full profile, licences and recent updates'}
                 </span>
               </div>
               <ArrowUpRight size={17} aria-hidden="true" />

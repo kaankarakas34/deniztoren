@@ -44,16 +44,16 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
     ? about.expertise
     : tr
       ? [
-          'Küresel Ekonomi, Faiz Döngüleri ve Merkez Bankaları',
-          'Kurumsal Finans, Sermaye Yapısı ve Şirket Değerleme',
-          'Kitap Notları, Stratejik Düşünme ve Karar Bilimi',
-          'Finansal Okuryazarlık ve Uzun Vadeli Perspektif',
+          'Kurumsal Finans, Ticari Krediler ve Proje Finansmanı',
+          'Uluslararası Finans, Sendikasyon Kredileri ve Tahvil İhracı',
+          'Nakit Yönetimi, Hazine, Dış Ticaret Finansmanı ve Murabaha',
+          'Finansal Analiz, Risk Yönetimi ve Stratejik Karar Alma',
         ]
       : [
-          'Global Economy, Rate Cycles & Central Banks',
-          'Corporate Finance, Capital Structure & Valuation',
-          'Book Notes, Strategic Thinking & Decision Science',
-          'Financial Literacy & Long-Term Perspective',
+          'Corporate Finance, Commercial Credits & Project Finance',
+          'International Finance, Syndication Loans & Bond Issuance',
+          'Cash Management, Treasury, Trade Finance & Murabaha',
+          'Financial Analysis, Risk Management & Strategic Decision-Making',
         ];
 
   const competenciesHref = `${href(locale, 'about')}#${tr ? 'yetkinliklerim' : 'competencies'}`;
@@ -555,10 +555,9 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                 : '“Reading data in context, weighing competing possibilities and never losing sight of the broader picture.”'}
             </blockquote>
             <p className="author-bio-paragraph">
-              {home?.editorialNote ||
-                (tr
-                  ? 'Bu sitede küresel ekonomideki büyük kırılmaları, merkez bankası politikalarını, kurumsal finans kararlarını ve okuduğum kitaplardan çıkan fikirleri sade ve anlaşılır bir dille paylaşıyorum.'
-                  : 'On this site I share clear, independent essays on macroeconomic shifts, central bank regimes, corporate finance decisions and ideas drawn from books.')}
+              {tr
+                ? 'Bankacılık sektöründeki 10 yıllık kurumsal finans deneyiminin ardından 2023 yılında reel sektöre geçerek Nurol İnşaat bünyesinde uluslararası projeler finans yöneticisi olarak görev alıyorum. Aynı zamanda Uluslararası Ticaret ve Finans alanında doktora çalışmalarımı sürdürüyor; 2020’den bu yana üniversitelerde gönüllü eğitimler ve girişim destek STK’larında finans mentorluğu yürütüyorum.'
+                : 'Following 10 years of corporate finance experience in banking, I transitioned to the real sector in 2023 as Finance Manager for Overseas Projects at Nurol Construction. Alongside my PhD studies in International Trade and Finance, I have been delivering voluntary university trainings and startup NGO finance mentorship since 2020.'}
             </p>
             <div className="perspective-links">
               <Link className="button-navy" href={href(locale, 'about')}>
