@@ -329,10 +329,10 @@ h3 {
 
 .masthead-brand {
   text-align: center;
-  padding-block: 24px 18px;
+  padding-block: 18px 14px;
 }
 
-.heritage-wordmark {
+.site-header.heritage-masthead .heritage-wordmark {
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -340,10 +340,10 @@ h3 {
   text-decoration: none;
 }
 
-.heritage-wordmark .wordmark-title {
+.site-header.heritage-masthead .heritage-wordmark > .wordmark-title {
   font-family: var(--font-editorial);
   font-weight: 700;
-  font-size: clamp(2.125rem, 4.8vw, 4.75rem);
+  font-size: clamp(2.25rem, 4.6vw, 4.5rem);
   line-height: 1.04;
   letter-spacing: -0.025em;
   color: var(--ink);
@@ -547,55 +547,55 @@ h3 {
   font-family: var(--font-ui);
 }
 
-/* Right Column: Editorial Author Dossier */
+/* Right Column: Prominent Editorial Portrait & Latest Issue */
 .heritage-dossier {
   background: var(--paper-light);
   border: 1px solid var(--ink);
-  padding: clamp(20px, 2.5vw, 32px);
+  padding: clamp(18px, 2vw, 24px);
 }
 
-.heritage-dossier-top {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding-bottom: 20px;
+.heritage-hero-portrait {
+  margin: 0;
+  padding-bottom: 18px;
   border-bottom: 1px solid var(--paper-shadow);
 }
 
-.heritage-portrait-frame {
+.heritage-hero-portrait-frame {
   position: relative;
-  width: 88px;
-  height: 106px;
-  flex-shrink: 0;
+  width: 100%;
+  aspect-ratio: 4 / 4.2;
+  max-height: 360px;
   border: 1px solid var(--ink);
   background: var(--paper);
   overflow: hidden;
+  margin-bottom: 14px;
 }
 
-.heritage-portrait-img {
-  object-fit: cover;
-  object-position: center top;
-}
-
-.heritage-dossier-identity {
+.heritage-portrait-caption {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
-.heritage-dossier-identity strong {
+.heritage-portrait-caption strong {
   font-family: var(--font-editorial);
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: var(--ink);
   line-height: 1.2;
 }
 
-.heritage-dossier-role {
+.heritage-portrait-caption span {
   font-family: var(--font-ui);
   font-size: 0.8125rem;
   color: var(--muted-text);
   line-height: 1.45;
+}
+
+.heritage-portrait-img {
+  object-fit: cover;
+  object-position: center 22%;
+  transform: scale(1.18);
 }
 
 .heritage-dossier-issue {
@@ -829,6 +829,53 @@ a:hover .heritage-engraving-img,
 }
 
 /* ==========================================================================
+   HOMEPAGE — EXPERTISE AREAS (NUMBERED EDITORIAL INDEX)
+   ========================================================================== */
+
+.heritage-expertise-section {
+  background: var(--paper);
+  padding-block: clamp(48px, 6vw, 80px);
+}
+
+.heritage-expertise-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 48px;
+}
+
+.heritage-expertise-item {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+  padding-block: 22px;
+  border-bottom: 1px solid var(--paper-shadow);
+}
+
+.heritage-expertise-item h3 {
+  margin: 0 0 8px;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.heritage-expertise-item p {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-size: 0.96875rem;
+  line-height: 1.58;
+  color: var(--charcoal);
+}
+
+@media (max-width: 768px) {
+  .heritage-expertise-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    HOMEPAGE — ABOUT & NUMBERED EXPERTISE INDEX
    ========================================================================== */
 
@@ -989,6 +1036,32 @@ a:hover .heritage-engraving-img,
 
 .site-footer.heritage-footer .footer-bottom-bar {
   border-top: 1px solid rgba(232, 222, 202, 0.2);
+}
+
+/* Newsletter Band on Heritage Ink */
+.newsletter-band {
+  background: var(--ink);
+  color: var(--paper);
+  border-top: 1px solid rgba(232, 222, 202, 0.22);
+  border-bottom: 1px solid rgba(232, 222, 202, 0.22);
+}
+
+.newsletter-band :is(h2, p, svg, .newsletter-icon) {
+  color: var(--paper);
+}
+
+.newsletter-band .button,
+.newsletter-band .button-gold {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--paper);
+}
+
+.newsletter-band .button:hover,
+.newsletter-band .button-gold:hover {
+  background: var(--paper-light);
+  color: var(--ink);
+  border-color: var(--paper-light);
 }
 
 /* ==========================================================================

@@ -58,6 +58,68 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
 
   const competenciesHref = `${href(locale, 'about')}#${tr ? 'yetkinliklerim' : 'competencies'}`;
 
+  const expertiseAreas = tr
+    ? [
+        {
+          title: 'Kurumsal ve Ticari Finansman',
+          desc: 'Ticari ve kurumsal krediler, proje finansmanı, sendikasyon yapıları, şirket değerleme, M&A ve dış ticaret finansmanı.',
+        },
+        {
+          title: 'Finansal Yönetim ve Analiz',
+          desc: 'Bilanço okuma, nakit dönüşüm döngüsü, işletme sermayesi, 13 haftalık nakit planlaması, hazine ve finansal risk yönetimi.',
+        },
+        {
+          title: 'Girişimcilik ve Startup Danışmanlığı',
+          desc: 'İş modeli doğrulama, birim ekonomi, yatırımcı sunumu, erken aşama değerleme ve büyüme planlaması.',
+        },
+        {
+          title: 'Liderlik ve Kurumsallaşma',
+          desc: 'Aile şirketlerinde finansal yönetişim, yetki devri, üst yönetim karar çerçeveleri ve finansal okuryazarlık.',
+        },
+        {
+          title: 'Sermaye ve Yatırım Piyasaları',
+          desc: 'Portföy dengesi, tahvil ve bono dinamikleri, türev araçlarla risk yönetimi ve çoklu piyasa perspektifi.',
+        },
+        {
+          title: 'Makroekonomi ve Politika Analizleri',
+          desc: 'Türkiye ve dünya ekonomisi, para ve maliye politikası uyumu, küresel faiz döngüleri ve jeopolitik etkiler.',
+        },
+        {
+          title: 'Kişisel Finans ve Bireysel Yatırım',
+          desc: 'Tasarruf-yatırım dengesi, bütçeleme disiplini, bireysel fon yönetimi ve uzun vadeli finansal planlama.',
+        },
+      ]
+    : [
+        {
+          title: 'Corporate & Commercial Finance',
+          desc: 'Commercial credits, project finance, syndicated facilities, valuation, M&A and trade finance.',
+        },
+        {
+          title: 'Financial Management & Analysis',
+          desc: 'Balance sheet analysis, cash conversion cycle, working capital, 13-week cash flow and treasury risk.',
+        },
+        {
+          title: 'Entrepreneurship & Startup Advisory',
+          desc: 'Business model validation, unit economics, investor decks, early-stage valuation and growth planning.',
+        },
+        {
+          title: 'Leadership & Governance',
+          desc: 'Family business financial governance, delegation, executive decision frameworks and financial literacy.',
+        },
+        {
+          title: 'Capital & Investment Markets',
+          desc: 'Portfolio balance, bond dynamics, derivatives risk management and multi-market analysis.',
+        },
+        {
+          title: 'Macroeconomics & Policy',
+          desc: 'Turkish and global economy, monetary-fiscal alignment, global rate cycles and geopolitical impact.',
+        },
+        {
+          title: 'Personal Finance & Investing',
+          desc: 'Savings-investment balance, budgeting discipline, fund management and long-term financial planning.',
+        },
+      ];
+
   return (
     <div className="executive-home heritage-home">
       {/* 1. HERITAGE COVER HERO (OLD PARCHMENT + HERITAGE INK) */}
@@ -120,31 +182,33 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
             </div>
           </EditorialIntro>
 
-          {/* Right 5 Columns: Editorial Author Dossier & Latest Issue */}
-          <aside className="heritage-dossier" aria-label={tr ? 'Yazar künyesi' : 'Author dossier'}>
-            <div className="heritage-dossier-top">
-              {portrait ? (
-                <div className="heritage-portrait-frame">
+          {/* Right 5 Columns: Prominent Editorial Portrait & Latest Issue */}
+          <aside
+            className="heritage-dossier"
+            aria-label={tr ? 'Yazar portresi ve son dosya' : 'Author portrait and latest issue'}
+          >
+            {portrait ? (
+              <figure className="heritage-hero-portrait">
+                <div className="heritage-hero-portrait-frame">
                   <Image
                     src={portrait}
                     alt={portraitAlt || 'Deniz Tören'}
                     fill
-                    sizes="96px"
+                    sizes="(max-width: 900px) 100vw, 420px"
                     className="heritage-portrait-img"
                     priority
                   />
                 </div>
-              ) : null}
-              <div className="heritage-dossier-identity">
-                <span className="eyebrow">{tr ? 'Yazar' : 'Author'}</span>
-                <strong>Deniz Tören</strong>
-                <span className="heritage-dossier-role">
-                  {tr
-                    ? 'International Finance Manager · Nurol İnşaat'
-                    : 'International Finance Manager · Nurol Construction'}
-                </span>
-              </div>
-            </div>
+                <figcaption className="heritage-portrait-caption">
+                  <strong>Deniz Tören</strong>
+                  <span>
+                    {tr
+                      ? 'International Finance Manager · Nurol İnşaat'
+                      : 'International Finance Manager · Nurol Construction'}
+                  </span>
+                </figcaption>
+              </figure>
+            ) : null}
 
             {featured ? (
               <div className="heritage-dossier-issue">
@@ -158,9 +222,6 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                 >
                   {featured.entry.title}
                 </Link>
-                <p className="heritage-dossier-excerpt">
-                  {featured.entry.excerpt}
-                </p>
                 <Link
                   href={storyHref(featured)}
                   className="heritage-text-link"
@@ -344,7 +405,52 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
         <hr className="editorial-rule" />
       </div>
 
-      {/* 3. ABOUT DENIZ TOREN & NUMBERED EXPERTISE INDEX */}
+      {/* 3. EXPERTISE AREAS — EDITORIAL TABLE OF CONTENTS */}
+      <section
+        className="heritage-expertise-section"
+        aria-labelledby="expertise-home-heading"
+      >
+        <div className="container">
+          <div className="editorial-section-header heritage-section-head">
+            <div>
+              <p className="eyebrow">
+                {tr ? 'Uzmanlık Alanları' : 'Areas of Expertise'}
+              </p>
+              <h2 id="expertise-home-heading" className="section-heading-serif">
+                {tr
+                  ? 'Kurumsal Finanstan Makroekonomiye'
+                  : 'From Corporate Finance to Macroeconomics'}
+              </h2>
+            </div>
+            <a className="heritage-text-link" href={competenciesHref}>
+              <span>
+                {tr ? 'Tüm Yetkinlikleri İncele' : 'View All Competencies'}
+              </span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
+          </div>
+
+          <ol className="heritage-expertise-grid">
+            {expertiseAreas.map((area, idx) => (
+              <li key={area.title} className="heritage-expertise-item">
+                <span className="heritage-index-num" aria-hidden="true">
+                  {String(idx + 1).padStart(2, '0')}
+                </span>
+                <div>
+                  <h3>{area.title}</h3>
+                  <p>{area.desc}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <div className="container">
+        <hr className="editorial-rule" />
+      </div>
+
+      {/* 4. ABOUT DENIZ TOREN & NUMBERED FOCUS INDEX */}
       <section
         className="author-about-band heritage-about-band"
         aria-labelledby="about-home-heading"
