@@ -4,6 +4,7 @@ import { getLocale } from 'next-intl/server';
 import '@/styles/globals.css';
 import '@/styles/journal.css';
 import '@/styles/profile.css';
+import '@/styles/heritage.css';
 
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],

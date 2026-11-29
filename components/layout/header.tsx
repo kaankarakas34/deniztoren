@@ -6,27 +6,29 @@ import { useEffect, useRef, useState } from 'react';
 import { textFor } from '@/lib/copy';
 import { href, type Locale } from '@/lib/site';
 
-export function Wordmark({ locale }: { locale: Locale }) {
+export function Wordmark({
+  locale,
+  compact = false,
+}: {
+  locale: Locale;
+  compact?: boolean;
+}) {
   return (
     <Link
-      className="wordmark"
+      className={compact ? 'wordmark wordmark-compact' : 'wordmark heritage-wordmark'}
       href={href(locale)}
       aria-label={
         locale === 'tr' ? 'Deniz Tören — Ana sayfa' : 'Deniz Tören — Home'
       }
     >
-      <span className="wordmark-title">
-        Deniz Tören
-        <span className="wordmark-dot" aria-hidden="true">
-          .
-        </span>
-      </span>
+      <span className="wordmark-title">Deniz Tören</span>
     </Link>
   );
 }
 
 export function Header({ locale }: { locale: Locale }) {
   const t = textFor(locale);
+  const tr = locale === 'tr';
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -49,13 +51,21 @@ export function Header({ locale }: { locale: Locale }) {
 
   const primaryNavigation = [
     {
+      label: t.nav.home,
+      url: href(locale),
+    },
+    {
       label: t.nav.articles,
       url: href(locale, 'articles'),
     },
     { label: t.nav.about, url: href(locale, 'about') },
     {
-      label: locale === 'tr' ? 'Yetkinliklerim' : 'Competencies',
-      url: `${href(locale, 'about')}#${locale === 'tr' ? 'yetkinliklerim' : 'competencies'}`,
+      label: tr ? 'Yetkinliklerim' : 'Competencies',
+      url: `${href(locale, 'about')}#${tr ? 'yetkinliklerim' : 'competencies'}`,
+    },
+    {
+      label: t.nav.contact,
+      url: href(locale, 'contact'),
     },
   ];
 
@@ -85,12 +95,59 @@ export function Header({ locale }: { locale: Locale }) {
       <a className="skip-link" href="#main">
         {t.skip}
       </a>
-      <header className="site-header">
-        <div className="header-inner container">
-          <Wordmark locale={locale} />
+      <header className="site-header heritage-masthead">
+        <div className="container">
+          {/* Top Utility Strip */}
+          <div className="masthead-utility">
+            <span className="masthead-edition">
+              {tr
+                ? 'Kurumsal Finansman · Strateji · Analiz'
+                : 'Corporate Finance · Strategy · Analysis'}
+            </span>
+            <div className="masthead-utility-actions">
+              <Link
+                className="icon-button"
+                href={href(locale, 'search')}
+                aria-label={t.search}
+              >
+                <Search size={18} aria-hidden="true" />
+              </Link>
+              <div className="desktop-language">{languages}</div>
+              <Link className="masthead-contact-link" href={href(locale, 'contact')}>
+                {t.nav.contact}
+              </Link>
+              <button
+                ref={menuButton}
+                type="button"
+                className="icon-button mobile-menu-button"
+                aria-label={t.menu}
+                aria-expanded={open}
+                aria-controls="mobile-menu"
+                onClick={() => {
+                  dialog.current?.showModal();
+                  setOpen(true);
+                }}
+              >
+                <Menu size={22} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          {/* Centered Editorial Wordmark */}
+          <div className="masthead-brand">
+            <Wordmark locale={locale} />
+            <p className="masthead-kicker">
+              {tr ? 'FİNANS · STRATEJİ · DEĞER' : 'FINANCE · STRATEGY · VALUE'}
+            </p>
+          </div>
+
+          {/* Double Editorial Rule */}
+          <div className="masthead-double-rule" aria-hidden="true" />
+
+          {/* Desktop Navigation Bar */}
           <nav
-            className="desktop-nav"
-            aria-label={locale === 'tr' ? 'Ana menü' : 'Main navigation'}
+            className="desktop-nav heritage-nav"
+            aria-label={tr ? 'Ana menü' : 'Main navigation'}
           >
             {primaryNavigation.map((item) => {
               const NavigationItem = item.url.includes('#') ? 'a' : Link;
@@ -105,35 +162,9 @@ export function Header({ locale }: { locale: Locale }) {
               );
             })}
           </nav>
-          <div className="header-actions">
-            <Link className="header-cta-pill" href={href(locale, 'contact')}>
-              {t.nav.contact}
-            </Link>
-            <Link
-              className="icon-button"
-              href={href(locale, 'search')}
-              aria-label={t.search}
-            >
-              <Search size={20} />
-            </Link>
-            <div className="desktop-language">{languages}</div>
-            <button
-              ref={menuButton}
-              type="button"
-              className="icon-button mobile-menu-button"
-              aria-label={t.menu}
-              aria-expanded={open}
-              aria-controls="mobile-menu"
-              onClick={() => {
-                dialog.current?.showModal();
-                setOpen(true);
-              }}
-            >
-              <Menu size={24} />
-            </button>
-          </div>
         </div>
       </header>
+
       <dialog
         id="mobile-menu"
         ref={dialog}
@@ -145,14 +176,14 @@ export function Header({ locale }: { locale: Locale }) {
         }}
       >
         <div className="drawer-top">
-          <Wordmark locale={locale} />
+          <Wordmark locale={locale} compact />
           <button
             type="button"
             className="icon-button"
             onClick={close}
             aria-label={t.close}
           >
-            <X size={24} />
+            <X size={24} aria-hidden="true" />
           </button>
         </div>
         <nav aria-label={t.menu}>
@@ -173,10 +204,10 @@ export function Header({ locale }: { locale: Locale }) {
         <div className="drawer-bottom">
           <Link
             className="drawer-cta-button"
-            href={href(locale, 'contact')}
+            href={href(locale, 'search')}
             onClick={close}
           >
-            {t.nav.contact}
+            {t.search}
           </Link>
           {languages}
         </div>

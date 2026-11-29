@@ -38,15 +38,15 @@ export function DataChart({
         aria-label={`${chart.title}. ${rows.map((p) => `${p.label}: ${p.value}`).join('; ')}. ${chart.unit}`}
       >
         <title>{chart.title}</title>
-        <path d="M45 35V190H600" fill="none" stroke="#c7cecF" />
-        <path d={path} fill="none" stroke="#172B45" strokeWidth="2.5" />
-        <text x="45" y="220" fontSize="12" fill="#536274">
+        <path d="M45 35V190H600" fill="none" stroke="#CFC3AE" />
+        <path d={path} fill="none" stroke="#142B45" strokeWidth="2.5" />
+        <text x="45" y="220" fontSize="12" fill="#46566A">
           {rows[0].label}
         </text>
-        <text x="600" y="220" textAnchor="end" fontSize="12" fill="#536274">
+        <text x="600" y="220" textAnchor="end" fontSize="12" fill="#46566A">
           {rows.at(-1)?.label}
         </text>
-        <text x="45" y="20" fontSize="11" fill="#536274">
+        <text x="45" y="20" fontSize="11" fill="#20262D">
           {max.toLocaleString(locale)} {chart.unit}
         </text>
       </svg>

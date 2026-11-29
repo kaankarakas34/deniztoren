@@ -8,17 +8,12 @@ export function Footer({ locale }: { locale: Locale }) {
   const competenciesHref = `${href(locale, 'about')}#${tr ? 'yetkinliklerim' : 'competencies'}`;
 
   return (
-    <footer className="site-footer">
+    <footer className="site-footer heritage-footer">
       <div className="footer-columns footer-columns-editorial container">
         {/* Brand Column */}
         <div className="footer-col-brand">
-          <Link className="wordmark" href={href(locale)}>
-            <span className="wordmark-title">
-              Deniz Tören
-              <span className="wordmark-dot" aria-hidden="true">
-                .
-              </span>
-            </span>
+          <Link className="wordmark wordmark-compact" href={href(locale)}>
+            <span className="wordmark-title">Deniz Tören</span>
           </Link>
           <p className="footer-bio">
             {tr
