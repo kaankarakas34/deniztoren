@@ -547,45 +547,46 @@ h3 {
   font-family: var(--font-ui);
 }
 
-/* Right Column: Prominent Editorial Portrait & Latest Issue */
+/* Right Column: Crisp Editorial Author Dossier & Latest Issue */
 .heritage-dossier {
   background: var(--paper-light);
   border: 1px solid var(--ink);
-  padding: clamp(18px, 2vw, 24px);
+  padding: clamp(22px, 2.5vw, 30px);
 }
 
-.heritage-hero-portrait {
-  margin: 0;
-  padding-bottom: 18px;
+.heritage-dossier-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--paper-shadow);
 }
 
 .heritage-hero-portrait-frame {
   position: relative;
-  width: 100%;
-  aspect-ratio: 4 / 4.2;
-  max-height: 360px;
+  width: 112px;
+  height: 112px;
+  flex-shrink: 0;
   border: 1px solid var(--ink);
   background: var(--paper);
   overflow: hidden;
-  margin-bottom: 14px;
 }
 
 .heritage-portrait-caption {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
 }
 
 .heritage-portrait-caption strong {
   font-family: var(--font-editorial);
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   font-weight: 700;
   color: var(--ink);
-  line-height: 1.2;
+  line-height: 1.18;
 }
 
-.heritage-portrait-caption span {
+.heritage-portrait-caption span:not(.eyebrow) {
   font-family: var(--font-ui);
   font-size: 0.8125rem;
   color: var(--muted-text);
@@ -595,7 +596,7 @@ h3 {
 .heritage-portrait-img {
   object-fit: cover;
   object-position: center 22%;
-  transform: scale(1.18);
+  transform: scale(1.22);
 }
 
 .heritage-dossier-issue {

@@ -182,33 +182,34 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
             </div>
           </EditorialIntro>
 
-          {/* Right 5 Columns: Prominent Editorial Portrait & Latest Issue */}
+          {/* Right 5 Columns: Crisp Editorial Author Dossier & Latest Issue */}
           <aside
             className="heritage-dossier"
-            aria-label={tr ? 'Yazar portresi ve son dosya' : 'Author portrait and latest issue'}
+            aria-label={tr ? 'Yazar künyesi ve öne çıkan dosya' : 'Author dossier and latest issue'}
           >
-            {portrait ? (
-              <figure className="heritage-hero-portrait">
+            <div className="heritage-dossier-top">
+              {portrait ? (
                 <div className="heritage-hero-portrait-frame">
                   <Image
                     src={portrait}
                     alt={portraitAlt || 'Deniz Tören'}
                     fill
-                    sizes="(max-width: 900px) 100vw, 420px"
+                    sizes="120px"
                     className="heritage-portrait-img"
                     priority
                   />
                 </div>
-                <figcaption className="heritage-portrait-caption">
-                  <strong>Deniz Tören</strong>
-                  <span>
-                    {tr
-                      ? 'International Finance Manager · Nurol İnşaat'
-                      : 'International Finance Manager · Nurol Construction'}
-                  </span>
-                </figcaption>
-              </figure>
-            ) : null}
+              ) : null}
+              <div className="heritage-portrait-caption">
+                <span className="eyebrow">{tr ? 'Yazar' : 'Author'}</span>
+                <strong>Deniz Tören</strong>
+                <span>
+                  {tr
+                    ? 'International Finance Manager · Nurol İnşaat'
+                    : 'International Finance Manager · Nurol Construction'}
+                </span>
+              </div>
+            </div>
 
             {featured ? (
               <div className="heritage-dossier-issue">
@@ -222,6 +223,9 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                 >
                   {featured.entry.title}
                 </Link>
+                <p className="heritage-dossier-excerpt">
+                  {featured.entry.excerpt}
+                </p>
                 <Link
                   href={storyHref(featured)}
                   className="heritage-text-link"
