@@ -263,9 +263,7 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <div className="container">
-        <hr className="editorial-rule editorial-rule--strong" />
-      </div>
+      <div className="banknote-divider" aria-hidden="true" />
 
       {/* 2. ARCHIVE EDITION — CATEGORY INDEX & 3-COLUMN NEWSPAPER ESSAY GRID */}
       <section
@@ -345,11 +343,11 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <div className="container">
-        <hr className="editorial-rule" />
-      </div>
+      <div className="banknote-divider" aria-hidden="true" />
 
       <MarketFolio locale={locale} />
+
+      <div className="banknote-divider" aria-hidden="true" />
 
       {/* 3. EXPERTISE AREAS — EDITORIAL TABLE OF CONTENTS */}
       <section
@@ -393,9 +391,7 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
         </div>
       </section>
 
-      <div className="container">
-        <hr className="editorial-rule" />
-      </div>
+      <div className="banknote-divider" aria-hidden="true" />
 
       {/* 4. ABOUT DENIZ TOREN & NUMBERED FOCUS INDEX */}
       <section
@@ -451,7 +447,7 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
       {/* 4. MEDIA (IF AVAILABLE) */}
       {media[0] ? (
         <section
-          className="media-surface with-section-watermark"
+          className="media-surface with-section-watermark banknote-divider-before"
           aria-labelledby="media-heading"
         >
           <SectionWatermark motif="macaw" />

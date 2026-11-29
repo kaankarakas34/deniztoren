@@ -10,7 +10,7 @@ export function Footer({ locale }: { locale: Locale }) {
 
   return (
     <footer className="site-footer heritage-footer with-section-watermark">
-      <SectionWatermark motif="butterflies" />
+      <SectionWatermark motif="compass" />
       <div className="footer-columns footer-columns-editorial container">
         {/* Brand Column */}
         <div className="footer-col-brand">

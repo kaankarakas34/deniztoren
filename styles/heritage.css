@@ -920,34 +920,160 @@ h3 {
   isolation: isolate;
 }
 
+.watermark-ink-filters {
+  position: absolute;
+  pointer-events: none;
+}
+
+.banknote-page {
+  --banknote-edge-inset: clamp(8px, 1.2vw, 22px);
+  position: relative;
+}
+
+.banknote-page::before,
+.banknote-page::after {
+  position: absolute;
+  z-index: 1;
+  inset-block: clamp(12px, 2vw, 32px);
+  width: clamp(9px, 1.35vw, 21px);
+  border-inline: 1px solid currentColor;
+  color: var(--watermark-olive);
+  background-image:
+    repeating-radial-gradient(ellipse 13px 19px at left center, transparent 0 24%, currentColor 26% 29%, transparent 31% 48%),
+    repeating-radial-gradient(ellipse 13px 19px at right center, transparent 0 24%, currentColor 26% 29%, transparent 31% 48%);
+  background-position: 0 0, 0 17px;
+  background-size: 100% 34px;
+  mask-image: linear-gradient(180deg, transparent, black 64px, black calc(100% - 64px), transparent);
+  opacity: 0.14;
+  pointer-events: none;
+  content: '';
+}
+
+.banknote-page::before {
+  inset-inline-start: var(--banknote-edge-inset);
+}
+
+.banknote-page::after {
+  inset-inline-end: var(--banknote-edge-inset);
+  transform: scaleX(-1);
+}
+
+.banknote-divider,
+.banknote-divider-before::before,
+.heritage-contact-band + .newsletter-band::before,
+main:has(.heritage-contact-band) + .heritage-footer::before {
+  width: min(68%, 46rem);
+  height: 14px;
+  color: var(--watermark-olive);
+  background-image:
+    repeating-radial-gradient(ellipse 24px 11px at center top, transparent 0 31%, currentColor 34% 38%, transparent 41% 61%),
+    repeating-radial-gradient(ellipse 24px 11px at center bottom, transparent 0 31%, currentColor 34% 38%, transparent 41% 61%);
+  background-position: 0 0, 24px 0;
+  background-size: 48px 100%;
+  mask-image: linear-gradient(90deg, transparent, black 22%, black 78%, transparent);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.banknote-divider {
+  margin-inline: auto;
+}
+
+.banknote-divider-before::before,
+.heritage-contact-band + .newsletter-band::before,
+main:has(.heritage-contact-band) + .heritage-footer::before {
+  position: absolute;
+  inset: 0 0 auto;
+  margin-inline: auto;
+  content: '';
+}
+
+.heritage-contact-band + .newsletter-band::before,
+main:has(.heritage-contact-band) + .heritage-footer::before {
+  color: var(--brass-light);
+  opacity: 0.15;
+}
+
 .section-watermark {
   position: absolute;
   z-index: -1;
   inset: 0;
-  overflow: hidden;
+  display: grid;
+  align-items: var(--watermark-align, center);
+  justify-items: end;
+  padding-block: var(--watermark-inset, clamp(1.25rem, 4vh, 3rem));
+  padding-inline: max(clamp(1rem, 4vw, 3rem), calc((100% - 1280px) / 2));
+  container-type: size;
   pointer-events: none;
-  mask-image: linear-gradient(102deg, transparent 2%, rgb(0 0 0 / 36%) 42%, black 94%);
-  mix-blend-mode: darken;
-  opacity: var(--watermark-ink, 0.56);
+  --watermark-filter: url('#watermark-olive');
+  opacity: var(--watermark-ink, 0.36);
+}
+
+.section-watermark picture {
+  --art-ratio: 1.5;
+  position: relative;
+  display: block;
+  width: min(
+    100cqw,
+    var(--watermark-width, 46rem),
+    calc(100cqh * var(--art-ratio)),
+    calc(var(--watermark-height, 36rem) * var(--art-ratio))
+  );
+  aspect-ratio: var(--art-ratio);
+  mask-image: linear-gradient(to right, transparent, black 13%, black 88%, transparent),
+    linear-gradient(to bottom, transparent, black 13%, black 88%, transparent);
+  mask-composite: intersect;
 }
 
 .section-watermark img {
-  object-fit: cover;
-  object-position: right center;
+  object-fit: contain;
+  filter: var(--watermark-filter);
 }
 
-.section-watermark--butterflies,
-.section-watermark--sterling,
-.section-watermark--wattle {
-  mix-blend-mode: normal;
+:is(.dark-section, .newsletter-band, .heritage-footer, .contact-watermark-surface) > .section-watermark {
+  --watermark-filter: url('#watermark-brass');
+  --watermark-ink: 0.44;
+  --watermark-mobile-ink: 0.34;
+}
+
+.section-watermark--dollar {
+  --watermark-width: min(46vw, 39rem);
+  --watermark-height: 29rem;
+}
+
+.section-watermark--camellia {
+  --watermark-width: min(45vw, 41rem);
+  --watermark-height: 30rem;
 }
 
 .section-watermark--ankara {
-  mask-image: linear-gradient(100deg, transparent 14%, rgb(0 0 0 / 34%) 45%, black 96%);
+  --watermark-width: min(53vw, 47rem);
+  --watermark-height: 30rem;
 }
 
-.section-watermark--butterflies {
-  mask-image: linear-gradient(102deg, transparent 2%, black 90%);
+.section-watermark--japanese-wave {
+  --watermark-align: start;
+  --watermark-width: min(59vw, 51rem);
+  --watermark-height: 41rem;
+}
+
+.section-watermark--sterling {
+  --watermark-width: min(42vw, 34rem);
+  --watermark-height: 19rem;
+}
+
+.section-watermark--wattle {
+  --watermark-inset: 0.35rem;
+  --watermark-height: 10rem;
+}
+
+.section-watermark--wattle picture {
+  margin-inline-end: clamp(4.5rem, 15vw, 13rem);
+}
+
+.section-watermark--compass {
+  --watermark-width: min(42vw, 35rem);
+  --watermark-height: 21rem;
 }
 
 .archive-surface,
@@ -955,35 +1081,56 @@ h3 {
   background: var(--paper);
 }
 
-.heritage-editorial-section,
-.archive-surface {
-  --watermark-ink: 0.41;
+.archive-surface .section-watermark {
+  --watermark-align: start;
 }
 
 .heritage-about-band .heritage-index-box {
-  background: color-mix(in srgb, var(--paper-light) 74%, transparent);
+  background: color-mix(in srgb, var(--paper-light) 82%, transparent);
 }
 
 .competencies-surface .expertise-category-card {
-  background: color-mix(in srgb, var(--paper-light) 80%, transparent) !important;
-}
-
-.site-footer.heritage-footer {
-  --watermark-ink: 0.46;
+  background: color-mix(in srgb, var(--paper-light) 88%, transparent) !important;
 }
 
 @media (max-width: 760px) {
+  .banknote-page {
+    --banknote-edge-inset: 5px;
+  }
+
+  .banknote-page::before,
+  .banknote-page::after {
+    width: 8px;
+    opacity: 0.09;
+  }
+
+  .banknote-divider,
+  .banknote-divider-before::before,
+  .heritage-contact-band + .newsletter-band::before,
+  main:has(.heritage-contact-band) + .heritage-footer::before {
+    height: 10px;
+    opacity: 0.14;
+  }
+
   .section-watermark {
-    opacity: 0.27;
-    mask-image: linear-gradient(102deg, transparent 6%, rgb(0 0 0 / 36%) 37%, black 99%);
+    opacity: var(--watermark-mobile-ink, 0.24);
   }
 
-  .section-watermark img {
-    object-position: 78% center;
+  .section-watermark picture {
+    --art-ratio: 0.6667;
+    --watermark-width: min(65vw, 19rem);
+    --watermark-height: 29rem;
   }
 
-  .section-watermark--butterflies {
-    opacity: 0.38;
+  .section-watermark--wattle picture {
+    --watermark-height: 7.25rem;
+    align-self: start;
+    margin-block-start: 0.5rem;
+    margin-inline-end: 0;
+  }
+
+  .section-watermark--compass {
+    align-items: end;
   }
 }
 
@@ -1240,6 +1387,7 @@ a:hover .heritage-engraving-img,
 
 .heritage-about-band {
   background: var(--paper);
+  border-bottom: 0;
   padding-block: clamp(48px, 6vw, 84px);
 }
 
@@ -1337,8 +1485,18 @@ a:hover .heritage-engraving-img,
 }
 
 .heritage-contact-band {
-  padding-block: clamp(48px, 6vw, 76px);
-  border-top: 2px solid var(--ink);
+  padding-block: clamp(72px, 7.5vw, 108px) clamp(48px, 5.5vw, 72px);
+}
+
+.heritage-contact-band::after,
+.site-footer.heritage-footer::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: var(--ink-entry-size, clamp(26px, 4vw, 54px));
+  background: linear-gradient(180deg, var(--ink-entry-paper, var(--paper)), transparent);
+  pointer-events: none;
+  content: '';
 }
 
 .heritage-contact-inner {
@@ -1349,6 +1507,7 @@ a:hover .heritage-engraving-img,
 }
 
 .heritage-contact-inner h2 {
+  max-width: 29ch;
   margin: 10px 0 14px;
   font-size: clamp(1.625rem, 2.8vw, 2.375rem);
   line-height: 1.18;
@@ -1366,7 +1525,15 @@ a:hover .heritage-engraving-img,
 .site-footer.heritage-footer {
   background: var(--ink);
   color: var(--paper);
-  border-top: 1px solid rgba(232, 222, 202, 0.22);
+  border-top: 0;
+}
+
+main:has(.heritage-contact-band) + .site-footer.heritage-footer {
+  --ink-entry-size: 0px;
+}
+
+main:has(.contact-split-layout) + .site-footer.heritage-footer {
+  --ink-entry-paper: var(--paper-raised);
 }
 
 .site-footer.heritage-footer .wordmark-title {
@@ -1419,8 +1586,7 @@ a:hover .heritage-engraving-img,
 .newsletter-band {
   background: var(--ink);
   color: var(--paper);
-  border-top: 1px solid rgba(232, 222, 202, 0.22);
-  border-bottom: 1px solid rgba(232, 222, 202, 0.22);
+  border: 0;
 }
 
 .newsletter-band :is(h2, p, svg, .newsletter-icon) {

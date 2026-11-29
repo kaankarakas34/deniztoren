@@ -11,6 +11,12 @@
   font-family: var(--folio-name);
 }
 
+.market-folio .section-watermark {
+  --watermark-align: start;
+  --watermark-width: min(50vw, 44rem);
+  --watermark-height: 31rem;
+}
+
 .market-folio ::selection {
   color: var(--folio-paper);
   background: var(--folio-ink);

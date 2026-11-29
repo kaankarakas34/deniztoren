@@ -17,4 +17,4 @@ Sitedeki çizimler, aşağıdaki kupürlerdeki motiflerden yola çıkılarak haz
 | İletişim | İç içe oyma rozetler | [İngiltere Merkez Bankası banknot tasarım arşivi](https://www.bankofengland.co.uk/museum/online-collections/banknotes/banknote-design) |
 | İletişim kanalları | Konark çarkının taş oymaları | [Hindistan Merkez Bankası 10 rupi](https://paisaboltahai.rbi.org.in/rupees-ten.aspx) |
 | Bülten | İnce gagalı kuş ve akasya | [Avustralya Merkez Bankası 5 dolar](https://www.banknotes.rba.gov.au/australias-banknotes/banknotes-in-circulation/five-dollar/) |
-| Altbilgi | Kelebekler ve bitki çizgileri | [Hong Kong Para Otoritesi 2018 serisi](https://www.hkma.gov.hk/media/eng/publication-and-research/annual-report/2018/AR2018E.pdf) |
+| Altbilgi | Denizcilik pusulası ve seyir çizgileri | [Kanada Merkez Bankası 50 dolar](https://www.bankofcanada.ca/banknotes/50-polymer-note-security-features/50-polymer-note-design-elements/) |
