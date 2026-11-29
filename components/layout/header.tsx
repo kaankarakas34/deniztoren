@@ -60,10 +60,6 @@ export function Header({ locale }: { locale: Locale }) {
     },
     { label: t.nav.about, url: href(locale, 'about') },
     {
-      label: tr ? 'Yetkinliklerim' : 'Competencies',
-      url: `${href(locale, 'about')}#${tr ? 'yetkinliklerim' : 'competencies'}`,
-    },
-    {
       label: t.nav.contact,
       url: href(locale, 'contact'),
     },
@@ -149,18 +145,15 @@ export function Header({ locale }: { locale: Locale }) {
             className="desktop-nav heritage-nav"
             aria-label={tr ? 'Ana menü' : 'Main navigation'}
           >
-            {primaryNavigation.map((item) => {
-              const NavigationItem = item.url.includes('#') ? 'a' : Link;
-              return (
-                <NavigationItem
-                  key={item.url}
-                  href={item.url}
-                  aria-current={pathname === item.url ? 'page' : undefined}
-                >
-                  {item.label}
-                </NavigationItem>
-              );
-            })}
+            {primaryNavigation.map((item) => (
+              <Link
+                key={item.url}
+                href={item.url}
+                aria-current={pathname === item.url ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
         </div>
       </header>
@@ -187,19 +180,16 @@ export function Header({ locale }: { locale: Locale }) {
           </button>
         </div>
         <nav aria-label={t.menu}>
-          {primaryNavigation.map((item) => {
-            const NavigationItem = item.url.includes('#') ? 'a' : Link;
-            return (
-              <NavigationItem
-                key={item.url}
-                href={item.url}
-                aria-current={pathname === item.url ? 'page' : undefined}
-                onClick={close}
-              >
-                {item.label}
-              </NavigationItem>
-            );
-          })}
+          {primaryNavigation.map((item) => (
+            <Link
+              key={item.url}
+              href={item.url}
+              aria-current={pathname === item.url ? 'page' : undefined}
+              onClick={close}
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
         <div className="drawer-bottom">
           <Link

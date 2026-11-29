@@ -15,8 +15,10 @@ import {
   safeExternalUrl,
   type Locale,
 } from '@/lib/site';
+import { MarketFolio } from '@/components/markets/market-folio';
 import { EditorialIntro } from '@/components/motion/editorial-intro';
 import { Newsletter } from './newsletter';
+import { SectionWatermark } from './section-watermark';
 import { storyHref } from './story-card';
 
 export async function EditorialHome({ locale }: { locale: Locale }) {
@@ -137,16 +139,25 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
             <span>{todayLabel}</span>
           </div>
 
-          {/* Compact Single-Sentence Author Intro Bar + About Button (No Photo) */}
           <div className="broadsheet-intro-strip">
-            <p className="broadsheet-intro-line">
-              {tr
-                ? '13 yılı aşkın kurumsal finans, proje finansmanı ve uluslararası sendikasyon deneyimiyle ekonomi, piyasalar ve stratejik karar alma üzerine bağımsız analizler.'
-                : 'Independent analyses on economics, markets and strategic decision-making backed by over 13 years in corporate finance, project finance and international syndication.'}
-            </p>
-            <Link className="heritage-btn-secondary broadsheet-about-btn" href={href(locale, 'about')}>
+            <span className="broadsheet-intro-mark" aria-hidden="true">
+              DT
+            </span>
+            <div className="broadsheet-intro-copy">
+              <p className="broadsheet-intro-line">
+                {tr
+                  ? 'Ekonomi, piyasalar ve strateji üzerine bağımsız analizler.'
+                  : 'Independent analysis of economics, markets and strategy.'}
+              </p>
+              <p className="broadsheet-intro-credentials">
+                {tr
+                  ? 'Kurumsal finans, proje finansmanı ve uluslararası sendikasyonda 13 yılı aşkın deneyim.'
+                  : 'Over 13 years in corporate finance, project finance and international syndication.'}
+              </p>
+            </div>
+            <Link className="broadsheet-about-btn" href={href(locale, 'about')}>
               {t.nav.about}
-              <ArrowRight size={15} aria-hidden="true" />
+              <ArrowRight size={16} aria-hidden="true" />
             </Link>
           </div>
 
@@ -258,10 +269,11 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
 
       {/* 2. ARCHIVE EDITION — CATEGORY INDEX & 3-COLUMN NEWSPAPER ESSAY GRID */}
       <section
-        className="heritage-editorial-section"
+        className="heritage-editorial-section with-section-watermark"
         id="news"
         aria-labelledby="news-heading"
       >
+        <SectionWatermark motif="dollar" />
         <div className="container">
           <div className="editorial-section-header heritage-section-head">
             <div>
@@ -337,11 +349,14 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
         <hr className="editorial-rule" />
       </div>
 
+      <MarketFolio locale={locale} />
+
       {/* 3. EXPERTISE AREAS — EDITORIAL TABLE OF CONTENTS */}
       <section
-        className="heritage-expertise-section"
+        className="heritage-expertise-section with-section-watermark"
         aria-labelledby="expertise-home-heading"
       >
+        <SectionWatermark motif="swiss-wind" />
         <div className="container">
           <div className="editorial-section-header heritage-section-head">
             <div>
@@ -384,9 +399,10 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
 
       {/* 4. ABOUT DENIZ TOREN & NUMBERED FOCUS INDEX */}
       <section
-        className="author-about-band heritage-about-band"
+        className="author-about-band heritage-about-band with-section-watermark"
         aria-labelledby="about-home-heading"
       >
+        <SectionWatermark motif="camellia" />
         <div className="container author-about-grid">
           <div className="author-about-story">
             <p className="eyebrow">{tr ? 'Editoryal Yaklaşım' : 'Editorial Perspective'}</p>
@@ -435,41 +451,45 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
       {/* 4. MEDIA (IF AVAILABLE) */}
       {media[0] ? (
         <section
-          className="executive-media-section container"
+          className="media-surface with-section-watermark"
           aria-labelledby="media-heading"
         >
-          <div className="editorial-section-header">
-            <h2 id="media-heading" className="section-heading-serif">
-              {t.media}
-            </h2>
-            <Link className="heritage-text-link" href={href(locale, 'media')}>
-              <span>{t.allMedia}</span>
-              <ArrowUpRight size={16} aria-hidden="true" />
+          <SectionWatermark motif="macaw" />
+          <div className="executive-media-section container">
+            <div className="editorial-section-header">
+              <h2 id="media-heading" className="section-heading-serif">
+                {t.media}
+              </h2>
+              <Link className="heritage-text-link" href={href(locale, 'media')}>
+                <span>{t.allMedia}</span>
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
+            <Link className="journal-media-link" href={href(locale, 'media')}>
+              {media[0].entry.thumbnail ? (
+                <div className="journal-media-image">
+                  <Image
+                    src={media[0].entry.thumbnail}
+                    alt={media[0].entry.thumbnailAlt || ''}
+                    fill
+                    sizes="(max-width: 760px) 100vw, 360px"
+                    className="cover-image heritage-engraving-img"
+                  />
+                </div>
+              ) : null}
+              <h3>{media[0].entry.title}</h3>
+              <ArrowUpRight aria-hidden="true" />
             </Link>
           </div>
-          <Link className="journal-media-link" href={href(locale, 'media')}>
-            {media[0].entry.thumbnail ? (
-              <div className="journal-media-image">
-                <Image
-                  src={media[0].entry.thumbnail}
-                  alt={media[0].entry.thumbnailAlt || ''}
-                  fill
-                  sizes="(max-width: 760px) 100vw, 360px"
-                  className="cover-image heritage-engraving-img"
-                />
-              </div>
-            ) : null}
-            <h3>{media[0].entry.title}</h3>
-            <ArrowUpRight aria-hidden="true" />
-          </Link>
         </section>
       ) : null}
 
       {/* 5. DARK INK CONTACT CALLOUT BAND */}
       <section
-        className="dark-section heritage-contact-band"
+        className="dark-section heritage-contact-band with-section-watermark"
         aria-labelledby="contact-band-heading"
       >
+        <SectionWatermark motif="sterling" />
         <div className="container heritage-contact-inner">
           <div>
             <p className="eyebrow">{tr ? 'İletişim' : 'Correspondence'}</p>

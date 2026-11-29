@@ -1,3 +1,4 @@
+import { SectionWatermark } from '@/components/editorial/section-watermark';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -481,7 +482,8 @@ export async function AboutPage({ locale }: { locale: Locale }) {
 
   return (
     <div className="subpage-shell">
-      <section className="subpage-hero">
+      <section className="subpage-hero with-section-watermark">
+        <SectionWatermark motif="ankara" eager />
         <div className="container about-hero-grid">
           <div className="subpage-hero-copy">
             <h1>Deniz Tören</h1>
@@ -541,7 +543,8 @@ export async function AboutPage({ locale }: { locale: Locale }) {
       </section>
 
       {/* Biography Section */}
-      <section className="subpage-section bg-white">
+      <section className="subpage-section bg-white with-section-watermark">
+        <SectionWatermark motif="tembusu" />
         <div className="container about-bio-layout">
           <div className="about-narrative">
             <h2 className="section-heading-serif">{t.nav.about}</h2>
@@ -606,10 +609,11 @@ export async function AboutPage({ locale }: { locale: Locale }) {
 
       {/* Yetkinliklerim & Uzmanlık Alanlarım Section (Ivory Surface) */}
       <section
-        className="subpage-section bg-ivory"
+        className="subpage-section bg-ivory competencies-surface with-section-watermark"
         id={competenciesId}
         aria-labelledby="competencies-heading"
       >
+        <SectionWatermark motif="japanese-wave" />
         <div className="container">
           <div className="subpage-section-head">
             <h2 id="competencies-heading" className="section-heading-serif">
@@ -686,7 +690,8 @@ export async function AboutPage({ locale }: { locale: Locale }) {
       </section>
 
       {/* Experience & Education Section (White Surface) */}
-      <section className="subpage-section bg-white">
+      <section className="subpage-section bg-white with-section-watermark">
+        <SectionWatermark motif="arctic-voyage" />
         <div className="container career-education-grid">
           <div>
             <h2 className="section-heading-serif">
@@ -734,7 +739,8 @@ export async function AboutPage({ locale }: { locale: Locale }) {
       </section>
 
       {/* Bottom Bridge */}
-      <section className="subpage-section bg-ivory">
+      <section className="subpage-section bg-ivory with-section-watermark">
+        <SectionWatermark motif="sea-turtle" />
         <div className="container">
           <div className="about-bridge-grid">
             <Link href={href(locale, 'articles')} className="bridge-link-row">
@@ -869,7 +875,8 @@ export async function ContactPage({
 
   return (
     <div className="subpage-shell">
-      <section className="subpage-hero">
+      <section className="subpage-hero contact-watermark-surface with-section-watermark">
+        <SectionWatermark motif="sterling" eager />
         <div className="container subpage-hero-inner">
           <div className="subpage-hero-copy">
             <h1>{t.nav.contact}</h1>
@@ -882,7 +889,8 @@ export async function ContactPage({
         </div>
       </section>
 
-      <section className="subpage-section bg-white">
+      <section className="subpage-section bg-white with-section-watermark">
+        <SectionWatermark motif="konark" />
         <div className="container contact-split-layout">
           <div className="contact-primary-column">
             {selectedTopic ? (

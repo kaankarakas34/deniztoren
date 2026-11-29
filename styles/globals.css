@@ -11,7 +11,7 @@
 }
 html {
   scroll-behavior: smooth;
-  caret-color: var(--color-gold);
+  caret-color: var(--brass);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -19,7 +19,7 @@ html {
   }
 }
 ::selection {
-  background: rgba(185, 149, 98, 0.28);
+  background: var(--brass-light);
   color: var(--color-navy);
 }
 ::-webkit-scrollbar {
@@ -29,7 +29,7 @@ html {
   background: var(--color-ivory);
 }
 ::-webkit-scrollbar-thumb {
-  background: #b8c2cc;
+  background: var(--on-dark-soft);
   border: 2px solid var(--color-ivory);
   border-radius: 9999px;
 }
@@ -88,7 +88,7 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 :where(a, button, input, select, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--color-gold);
+  outline: 2px solid var(--brass);
   outline-offset: 4px;
 }
 button {
@@ -238,7 +238,7 @@ img {
   color: var(--color-ivory);
 }
 .mobile-drawer::backdrop {
-  background: #101c2b99;
+  background: color-mix(in srgb, var(--ink-deep) 60%, transparent);
 }
 .drawer-top {
   display: flex;
@@ -341,7 +341,7 @@ img {
 .button-gold {
   background: var(--color-gold);
   border-color: var(--color-gold);
-  color: #172b45;
+  color: var(--ink);
 }
 .button-gold:hover {
   background: #c9aa7d;
@@ -457,8 +457,8 @@ img {
   background: linear-gradient(
     180deg,
     transparent 8%,
-    #10233325 35%,
-    #0c1b2ce8 100%
+    color-mix(in srgb, var(--ink-deep) 15%, transparent) 35%,
+    color-mix(in srgb, var(--ink-deep) 91%, transparent) 100%
   );
   pointer-events: none;
 }
@@ -708,7 +708,7 @@ img {
   margin: 0;
   font-size: 12px;
   line-height: 1.65;
-  color: #d3dce3;
+  color: var(--on-dark-muted);
 }
 .newsletter-action {
   margin-left: auto;
@@ -716,7 +716,7 @@ img {
 }
 .newsletter-action > p {
   margin: 0;
-  color: #d3dce3;
+  color: var(--on-dark-muted);
   font-size: 12px;
   border: 1px solid #ffffff40;
   padding: 18px 35px;
@@ -824,7 +824,7 @@ img {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: #d2dce4;
+  color: var(--on-dark-muted);
 }
 .site-footer a:hover {
   text-decoration: underline;
@@ -832,7 +832,7 @@ img {
 .footer-legal {
   text-align: right;
   font-size: 9px;
-  color: #bdcbd6;
+  color: var(--on-dark-soft);
 }
 .footer-legal > div {
   display: flex;
@@ -850,7 +850,7 @@ img {
 }
 .footer-motto {
   font-size: 10px;
-  color: #bdcbd6;
+  color: var(--on-dark-soft);
   margin-top: 18px;
   border-top: 1px solid #ffffff15;
   padding-top: 14px;

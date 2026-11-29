@@ -5,16 +5,26 @@ import { Newsletter } from '@/components/editorial/newsletter';
 export default function DesignSystem() {
   if (process.env.NODE_ENV !== 'development') notFound();
   const colors = [
-    'navy',
-    'ivory',
-    'gold',
-    'slate',
-    'mist',
-    'ink',
-    'border',
-    'muted',
-    'white',
-    'warm-neutral',
+    {
+      label: 'Yeşil mürekkep',
+      background: 'var(--ink)',
+      color: 'var(--paper-cream)',
+    },
+    {
+      label: 'Krem kâğıt',
+      background: 'var(--paper-cream)',
+      color: 'var(--ink)',
+    },
+    {
+      label: 'Eskitilmiş pirinç',
+      background: 'var(--brass-light)',
+      color: 'var(--ink-deep)',
+    },
+    {
+      label: 'Kiremit',
+      background: 'var(--oxblood)',
+      color: 'var(--paper-cream)',
+    },
   ];
   return (
     <main>
@@ -30,30 +40,21 @@ export default function DesignSystem() {
         <div className="design-showcase">
           <SectionHeading title="Renkler" />
           <div className="swatches">
-            {colors.map((color) => (
-              <div
-                className="swatch"
-                style={{
-                  background: `var(--color-${color})`,
-                  color: ['navy', 'slate', 'ink'].includes(color)
-                    ? '#fff'
-                    : '#172b45',
-                }}
-                key={color}
-              >
-                {color}
+            {colors.map(({ label, background, color }) => (
+              <div className="swatch" style={{ background, color }} key={label}>
+                {label}
               </div>
             ))}
           </div>
           <SectionHeading title="Etkileşimler" />
           <div className="hero-actions">
-            <a className="button button-gold" href="/tr">
+            <a className="heritage-btn-primary" href="/tr">
               Birincil bağlantı →
             </a>
-            <a className="button button-outline" href="/tr/yazilar">
+            <a className="heritage-btn-secondary" href="/tr/yazilar">
               İkincil bağlantı
             </a>
-            <button className="button button-outline" type="button">
+            <button className="heritage-btn-secondary" type="button">
               Focus örneği
             </button>
           </div>

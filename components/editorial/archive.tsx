@@ -1,3 +1,4 @@
+import { SectionWatermark } from '@/components/editorial/section-watermark';
 import Link from 'next/link';
 import { Search } from 'lucide-react';
 import { getPosts } from '@/lib/content';
@@ -67,7 +68,7 @@ export async function Archive({
       : mode === 'analysis'
         ? t.nav.analysis
         : t.nav.articles;
-  return (
+  const content = (
     <div className="container">
       <div className="page-heading">
         <p className="eyebrow">Finance · Markets · Perspectives</p>
@@ -199,6 +200,13 @@ export async function Archive({
           ))}
         </nav>
       ) : null}
+    </div>
+  );
+  if (mode === 'search') return content;
+  return (
+    <div className="archive-surface with-section-watermark">
+      <SectionWatermark motif={mode === 'analysis' ? 'euro' : 'dollar'} eager />
+      {content}
     </div>
   );
 }

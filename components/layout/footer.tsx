@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { SectionWatermark } from '@/components/editorial/section-watermark';
 import { textFor } from '@/lib/copy';
 import { categoryNames, href, type Locale } from '@/lib/site';
 
@@ -8,7 +9,8 @@ export function Footer({ locale }: { locale: Locale }) {
   const competenciesHref = `${href(locale, 'about')}#${tr ? 'yetkinliklerim' : 'competencies'}`;
 
   return (
-    <footer className="site-footer heritage-footer">
+    <footer className="site-footer heritage-footer with-section-watermark">
+      <SectionWatermark motif="butterflies" />
       <div className="footer-columns footer-columns-editorial container">
         {/* Brand Column */}
         <div className="footer-col-brand">

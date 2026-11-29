@@ -1,6 +1,7 @@
 import { Mail, ArrowUpRight } from 'lucide-react';
 import { textFor } from '@/lib/copy';
 import { safeExternalUrl, type Locale } from '@/lib/site';
+import { SectionWatermark } from './section-watermark';
 export function Newsletter({
   locale,
   url,
@@ -11,7 +12,11 @@ export function Newsletter({
   const t = textFor(locale);
   const signup = safeExternalUrl(url);
   return (
-    <section className="newsletter-band" aria-labelledby="newsletter-heading">
+    <section
+      className="newsletter-band with-section-watermark"
+      aria-labelledby="newsletter-heading"
+    >
+      <SectionWatermark motif="wattle" />
       <div className="newsletter-inner container">
         <Mail
           className="newsletter-icon"

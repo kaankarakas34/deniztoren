@@ -10,11 +10,11 @@ export default function Image() {
         width: '100%',
         height: '100%',
         background: '#E8DECA',
-        color: '#142B45',
+        color: '#203A31',
         padding: '72px 84px',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        border: '16px solid #142B45',
+        border: '16px solid #203A31',
       }}
     >
       <div
@@ -24,8 +24,8 @@ export default function Image() {
           alignItems: 'center',
           fontSize: 20,
           letterSpacing: 4,
-          color: '#1E3A5F',
-          borderBottom: '2px solid #142B45',
+          color: '#783D32',
+          borderBottom: '2px solid #203A31',
           paddingBottom: 20,
         }}
       >
@@ -56,7 +56,7 @@ export default function Image() {
             display: 'flex',
             fontFamily: 'Georgia, serif',
             fontSize: 32,
-            color: '#20262D',
+            color: '#252B24',
           }}
         >
           Rakamların ötesinde, büyük resme bakış.
@@ -67,8 +67,8 @@ export default function Image() {
           display: 'flex',
           fontSize: 18,
           letterSpacing: 2,
-          color: '#46566A',
-          borderTop: '1px solid #CFC3AE',
+          color: '#515746',
+          borderTop: '1px solid #735624',
           paddingTop: 20,
         }}
       >

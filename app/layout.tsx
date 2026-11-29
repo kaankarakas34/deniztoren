@@ -5,6 +5,7 @@ import '@/styles/globals.css';
 import '@/styles/journal.css';
 import '@/styles/profile.css';
 import '@/styles/heritage.css';
+import '@/styles/market-folio.css';
 
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],

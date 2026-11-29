@@ -1,14 +1,21 @@
 :root {
-  /* Heritage Finance Editorial — Core Palette */
+  /* Heritage Finance Editorial */
   --paper: #e8deca;
-  --ink: #142b45;
-  --navy: #1e3a5f;
-  --slate: #6e8298;
-  --paper-shadow: #cfc3ae;
-  --charcoal: #20262d;
+  --paper-cream: #f4ebd4;
+  --paper-aged: #efe4c9;
   --paper-light: #efe6d6;
   --paper-raised: #f1e8d8;
-  --muted-text: #46566a;
+  --paper-shadow: #cfc3ae;
+  --ink: #203a31;
+  --ink-deep: #162d26;
+  --ink-soft: #395447;
+  --brass: #735624;
+  --brass-light: #dfc18b;
+  --oxblood: #783d32;
+  --charcoal: #252b24;
+  --muted-text: #515746;
+  --on-dark-muted: #e2e3cb;
+  --on-dark-soft: #b9c7b7;
   --control-border: #756b5b;
 
   /* Semantic Aliases */
@@ -16,7 +23,7 @@
   --color-surface: var(--paper-light);
   --color-heading: var(--ink);
   --color-text: var(--charcoal);
-  --color-link: var(--navy);
+  --color-link: var(--ink-soft);
   --color-rule: var(--paper-shadow);
   --color-on-dark: var(--paper);
 
@@ -39,11 +46,11 @@
   --gutter: clamp(20px, 4vw, 56px);
   --article-width: 72ch;
 
-  /* Legacy Variable Mappings (prevents white/gold leakage) */
+  /* Compatibility aliases for existing components */
   --color-navy: var(--ink);
   --color-ivory: var(--paper);
-  --color-gold: var(--navy);
-  --color-slate: var(--navy);
+  --color-gold: var(--brass-light);
+  --color-slate: var(--muted-text);
   --color-mist: var(--paper-light);
   --color-white: var(--paper-raised);
   --color-ink: var(--charcoal);

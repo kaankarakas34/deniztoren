@@ -6,7 +6,7 @@ body {
   width: min(calc(100% - 112px), 1328px);
 }
 .site-header {
-  background: rgba(23, 43, 69, 0.96);
+  background: color-mix(in srgb, var(--ink) 96%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   color: var(--color-white);
@@ -64,7 +64,7 @@ body {
   color: var(--color-muted);
 }
 .site-header .languages [aria-current] {
-  color: #e3c59e;
+  color: var(--brass-light);
 }
 .site-header .languages a {
   color: var(--color-mist);
@@ -135,7 +135,7 @@ body {
   transition: background 180ms;
 }
 .journal-button:hover {
-  background: var(--color-slate);
+  background: var(--ink-soft);
 }
 .journal-feature .lead-story {
   display: grid;
@@ -171,7 +171,7 @@ body {
 }
 .feature-label span {
   padding-inline: 7px;
-  color: var(--color-gold);
+  color: var(--brass);
 }
 .journal-feature .lead-story h2 {
   margin: 0 0 19px;
@@ -326,7 +326,7 @@ body {
   margin-bottom: 72px;
 }
 .journal-perspective .journal-label {
-  color: #c6d3de;
+  color: var(--on-dark-soft);
   margin-bottom: 22px;
 }
 .perspective-heading h2 {
@@ -343,7 +343,7 @@ body {
 }
 .perspective-body > p {
   margin: 0 0 29px;
-  color: #d6e0e8;
+  color: var(--on-dark-muted);
   font-size: 17px;
   line-height: 1.8;
 }
@@ -361,7 +361,7 @@ body {
   font-size: 13px;
 }
 .journal-topics a:hover {
-  color: #e3c59e;
+  color: var(--brass-light);
 }
 .journal-media {
   padding-bottom: 72px;

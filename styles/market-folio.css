@@ -1,0 +1,406 @@
+.market-folio {
+  --folio-ink: var(--ink);
+  --folio-paper: var(--paper-cream);
+  --folio-rule: #a49d7e;
+  --folio-muted: var(--muted-text);
+  --folio-number: var(--ink);
+  --folio-name: var(--font-source-serif), Georgia, serif;
+  margin-block: clamp(2.4rem, 5vw, 5rem);
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+  font-family: var(--folio-name);
+}
+
+.market-folio ::selection {
+  color: var(--folio-paper);
+  background: var(--folio-ink);
+}
+
+.market-folio :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.market-folio-masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  min-height: 9.5rem;
+  padding: clamp(1.1rem, 3.1vw, 2.5rem) clamp(1rem, 3.25vw, 3rem);
+  border: 1px solid var(--folio-rule);
+  border-bottom: 3px double var(--brass);
+  color: var(--folio-ink);
+}
+
+.market-folio-masthead h2 {
+  margin: 0;
+  color: var(--folio-ink);
+  font-size: clamp(2.3rem, 5.4vw, 5rem);
+  font-weight: 650;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+}
+
+.market-folio-masthead a {
+  flex: none;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--brass);
+  background: var(--folio-paper);
+  color: var(--brass);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+  text-decoration: none;
+}
+
+.market-folio-masthead a:hover {
+  background: var(--brass-light);
+  color: var(--ink-deep);
+}
+
+.market-folio-paper {
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  border: 1px solid var(--folio-rule);
+  border-top: 0;
+}
+
+.market-folio-current,
+.market-folio-archive {
+  padding: clamp(1.05rem, 3vw, 2.6rem);
+}
+
+.market-folio-archive {
+  border-left: 1px solid var(--folio-rule);
+  background: color-mix(in srgb, var(--paper-aged) 69%, transparent);
+}
+
+.market-folio-subhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 3px double var(--folio-rule);
+}
+
+.market-folio-subhead h3 {
+  margin: 0;
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  font-weight: 650;
+  line-height: 1.12;
+}
+
+.market-folio-subhead time,
+.market-folio-source,
+.market-folio-indicator small,
+.market-folio-index small,
+.market-folio-engraving figcaption {
+  color: var(--folio-muted);
+  font-size: 0.79rem;
+  line-height: 1.45;
+}
+
+.market-folio-fx {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-bottom: 1px solid var(--folio-rule);
+}
+
+.market-folio-fx-cell {
+  min-width: 0;
+  padding: 0.85rem clamp(0.25rem, 1.05vw, 0.85rem) 0.65rem;
+  text-align: center;
+}
+
+.market-folio-fx-cell + .market-folio-fx-cell {
+  border-left: 1px solid var(--folio-rule);
+}
+
+.market-folio-fx-cell dt span {
+  font-size: 0.83rem;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+}
+
+.market-folio-fx-cell dt small,
+.market-folio-index small,
+.market-folio-source time {
+  display: block;
+}
+
+.market-folio-fx-cell dt small {
+  color: var(--folio-muted);
+  font-size: 0.76rem;
+}
+
+.market-folio-price,
+.market-folio-indicator-value,
+.lira-archive-values dd {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.market-folio-price {
+  margin: 0.22rem 0 0;
+  color: var(--folio-number);
+  font-size: clamp(1.1rem, 2.4vw, 2rem);
+  font-weight: 650;
+  line-height: 1.15;
+}
+
+.market-folio-change {
+  min-height: 1.2rem;
+  margin: 0.25rem 0 0;
+  font-size: 0.77rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.market-folio-change[data-direction='up'] {
+  color: #285634;
+}
+
+.market-folio-change[data-direction='down'] {
+  color: var(--oxblood);
+}
+
+.market-folio-source {
+  margin: 0.55rem 0 0;
+}
+
+.market-folio-source a,
+.market-folio-retry {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.19em;
+}
+
+.market-folio-retry {
+  margin-inline-start: 0.25rem;
+  cursor: pointer;
+}
+
+.market-folio-indicators {
+  margin-top: clamp(1.75rem, 4vw, 3.6rem);
+}
+
+.market-folio-indicator {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.1rem 0.75rem;
+  border-bottom: 1px solid var(--folio-rule);
+  padding: 0.65rem 0;
+}
+
+.market-folio-indicator dt {
+  font-size: 0.99rem;
+  font-weight: 600;
+}
+
+.market-folio-indicator dt small {
+  display: block;
+  font-weight: 400;
+}
+
+.market-folio-indicator-value {
+  margin: 0;
+  text-align: right;
+  font-size: 1.12rem;
+  font-weight: 650;
+}
+
+.market-folio-indicator .market-folio-source {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 0.5rem;
+  margin: 0;
+}
+
+.market-folio-index {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+  padding: 0.62rem 0.75rem;
+  color: var(--folio-ink);
+  border: 1px solid var(--folio-rule);
+}
+
+.market-folio-index:hover,
+.market-folio-index:focus-visible {
+  border-color: var(--brass);
+}
+
+.market-folio-index strong {
+  font-size: 0.94rem;
+}
+
+.market-folio-engraving {
+  margin: 0;
+}
+
+.market-folio-engraving img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 285px;
+  object-fit: contain;
+  mix-blend-mode: darken;
+}
+
+.market-folio-engraving figcaption {
+  margin-top: 0.45rem;
+  text-align: center;
+  font-style: italic;
+}
+
+.market-folio-archive h3 {
+  margin: 1rem 0 0.45rem;
+  font-size: clamp(1.85rem, 4vw, 3.55rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  scroll-margin-top: 1.5rem;
+}
+
+.market-folio-standfirst {
+  max-width: 58ch;
+  margin: 0;
+  color: var(--folio-ink);
+  font-size: clamp(0.94rem, 1.25vw, 1.06rem);
+  line-height: 1.48;
+}
+
+.lira-archive {
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 3px double var(--folio-rule);
+}
+
+.lira-archive-controls,
+.lira-archive-values {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem 0.9rem;
+}
+
+.lira-archive-controls label {
+  min-width: 0;
+  color: var(--folio-muted);
+  font-size: 0.82rem;
+  font-weight: 650;
+}
+
+.lira-archive-controls select {
+  display: block;
+  width: 100%;
+  min-height: 42px;
+  margin-top: 0.18rem;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid var(--folio-rule);
+  border-radius: 0;
+  background: var(--folio-paper);
+  color: var(--folio-ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.lira-archive-values {
+  margin: 0.75rem 0 0.9rem;
+}
+
+.lira-archive-values dt,
+.lira-archive-values small {
+  color: var(--folio-muted);
+  font-size: 0.8rem;
+}
+
+.lira-archive-values dd {
+  margin: 0;
+  font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.lira-archive-chart {
+  margin: 0;
+  padding: 0.45rem 0.6rem 0.35rem;
+  border: 1px solid var(--folio-rule);
+}
+
+.lira-archive-chart figcaption,
+.lira-chart-months {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--folio-muted);
+  font-size: 0.74rem;
+}
+
+.lira-archive-chart svg {
+  display: block;
+  width: 100%;
+  height: 54px;
+  margin-block: 0.2rem;
+}
+
+.lira-chart-grid,
+.lira-chart-guide,
+.lira-chart-series {
+  fill: none;
+}
+
+.lira-chart-grid {
+  stroke: var(--folio-rule);
+  stroke-width: 0.6;
+}
+
+.lira-chart-guide {
+  stroke: var(--folio-ink);
+  stroke-width: 0.7;
+  stroke-dasharray: 2 3;
+}
+
+.lira-chart-series {
+  stroke: var(--folio-ink);
+  stroke-width: 1.65;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.lira-chart-point {
+  fill: var(--folio-ink);
+  stroke: var(--folio-paper);
+}
+
+@media (max-width: 860px) {
+  .market-folio-paper {
+    grid-template-columns: 1fr;
+  }
+
+  .market-folio-archive {
+    border-top: 1px solid var(--folio-rule);
+    border-left: 0;
+  }
+
+  .market-folio-price {
+    font-size: clamp(1.25rem, 4.4vw, 2rem);
+  }
+}
+
+@media (max-width: 640px) {
+  .market-folio-masthead {
+    min-height: 8.5rem;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+}
