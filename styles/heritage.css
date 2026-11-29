@@ -483,150 +483,202 @@ h3 {
 }
 
 /* ==========================================================================
-   HOMEPAGE — HERITAGE COVER HERO
+   HOMEPAGE — 1900-1930s BROADSHEET FINANCIAL NEWSPAPER HERO
    ========================================================================== */
 
 .heritage-home {
   background: var(--paper);
 }
 
-.heritage-hero {
+.broadsheet-hero {
   background: var(--paper);
-  padding-block: clamp(40px, 5vw, 72px);
+  padding-block: 16px clamp(40px, 5vw, 64px);
 }
 
-.heritage-hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-  gap: clamp(32px, 4.5vw, 64px);
-  align-items: start;
+.broadsheet-dateline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--paper-shadow);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted-text);
 }
 
-.heritage-hero-eyebrow {
-  margin: 0 0 16px;
+.broadsheet-banner {
+  padding-block: clamp(22px, 3vw, 34px);
+  border-bottom: 1px solid var(--paper-shadow);
+  text-align: center;
 }
 
-.heritage-hero-title {
-  margin: 0 0 22px;
+.broadsheet-headline {
+  margin: 0 auto;
+  max-width: 24ch;
   font-family: var(--font-editorial);
   font-weight: 700;
-  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  font-size: clamp(2.125rem, 4.4vw, 3.875rem);
   line-height: 1.08;
   letter-spacing: -0.025em;
   color: var(--ink);
-  white-space: pre-line;
 }
 
-.heritage-hero-spot {
-  margin: 0 0 28px;
-  font-family: var(--font-editorial);
-  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-  line-height: 1.48;
-  color: var(--charcoal);
-  max-width: 58ch;
+.broadsheet-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 0;
+  padding-top: clamp(24px, 3vw, 36px);
 }
 
-.heritage-hero .hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 24px;
+.broadsheet-main-col {
+  padding-right: 36px;
 }
 
-.heritage-inline-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  padding-top: 16px;
-  border-top: 1px solid var(--paper-shadow);
+.broadsheet-plate {
+  margin: 0 0 22px;
 }
 
-.heritage-sep {
-  color: var(--paper-shadow);
-  font-family: var(--font-ui);
-}
-
-/* Right Column: Crisp Editorial Author Dossier & Latest Issue */
-.heritage-dossier {
-  background: var(--paper-light);
-  border: 1px solid var(--ink);
-  padding: clamp(22px, 2.5vw, 30px);
-}
-
-.heritage-dossier-top {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--paper-shadow);
-}
-
-.heritage-hero-portrait-frame {
+.broadsheet-plate-frame {
   position: relative;
-  width: 112px;
-  height: 112px;
-  flex-shrink: 0;
-  border: 1px solid var(--ink);
+  width: 100%;
+  aspect-ratio: 16 / 9;
   background: var(--paper);
   overflow: hidden;
 }
 
-.heritage-portrait-caption {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.heritage-portrait-caption strong {
-  font-family: var(--font-editorial);
-  font-size: 1.375rem;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.18;
-}
-
-.heritage-portrait-caption span:not(.eyebrow) {
-  font-family: var(--font-ui);
-  font-size: 0.8125rem;
-  color: var(--muted-text);
-  line-height: 1.45;
-}
-
-.heritage-portrait-img {
+.broadsheet-plate-img {
   object-fit: cover;
-  object-position: center 22%;
-  transform: scale(1.22);
+  mix-blend-mode: multiply;
 }
 
-.heritage-dossier-issue {
-  padding-top: 20px;
+.broadsheet-plate-caption {
+  margin-top: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.78125rem;
+  font-style: italic;
+  color: var(--muted-text);
+  border-bottom: 1px solid var(--paper-shadow);
+  padding-bottom: 12px;
+}
+
+.broadsheet-standfirst {
+  margin: 0 0 24px;
+  font-family: var(--font-editorial);
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+  color: var(--charcoal);
+}
+
+.broadsheet-main-col .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.broadsheet-dispatch-col {
+  padding-left: 36px;
+  border-left: 1px solid var(--paper-shadow);
   display: flex;
   flex-direction: column;
-  gap: 10px;
 }
 
-.heritage-dossier-title {
-  font-family: var(--font-editorial);
-  font-size: 1.3125rem;
+.broadsheet-col-header {
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
   font-weight: 700;
-  line-height: 1.25;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.broadsheet-dispatch-lead {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--paper-shadow);
+}
+
+.broadsheet-dispatch-lead h2 {
+  margin: 0 0 10px;
+  font-size: clamp(1.375rem, 2vw, 1.6875rem);
+  line-height: 1.2;
+}
+
+.broadsheet-dispatch-lead h2 a,
+.broadsheet-dispatch-item h3 a {
   color: var(--ink);
   text-decoration: none;
 }
 
-.heritage-dossier-title:hover {
+.broadsheet-dispatch-lead h2 a:hover,
+.broadsheet-dispatch-item h3 a:hover {
   color: var(--navy);
   text-decoration: underline;
   text-underline-offset: 0.16em;
 }
 
-.heritage-dossier-excerpt {
-  margin: 0;
+.broadsheet-dispatch-lead p,
+.broadsheet-dispatch-item p {
+  margin: 0 0 12px;
   font-family: var(--font-editorial);
   font-size: 0.9375rem;
-  line-height: 1.58;
+  line-height: 1.56;
   color: var(--charcoal);
+}
+
+.broadsheet-dispatch-item {
+  padding-block: 18px;
+  border-bottom: 1px solid var(--paper-shadow);
+}
+
+.broadsheet-dispatch-item:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.broadsheet-dispatch-item h3 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+
+.broadsheet-dispatch-item p {
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .broadsheet-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .broadsheet-main-col {
+    padding-right: 0;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--paper-shadow);
+  }
+
+  .broadsheet-dispatch-col {
+    padding-left: 0;
+    padding-top: 24px;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .broadsheet-dateline-city {
+    display: none;
+  }
+
+  .broadsheet-dateline {
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+  }
 }
 
 /* ==========================================================================

@@ -32,13 +32,17 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
   const tr = locale === 'tr';
   const featured = posts.find((post) => post.entry.featured) ?? posts[0];
   const restPosts = posts.filter((post) => post.slug !== featured?.slug);
+  const frontPageDispatch = restPosts.slice(0, 2);
   const railPosts = restPosts.slice(0, 4);
   const morePosts = restPosts.slice(4, 7);
   const newsletter = safeExternalUrl(settings?.newsletterUrl);
-  const portrait = home?.heroPortrait || about?.portrait;
-  const portraitAlt = home?.heroPortrait
-    ? home.heroPortraitAlt
-    : about?.portraitAlt;
+  const todayLabel = new Intl.DateTimeFormat(tr ? 'tr-TR' : 'en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  })
+    .format(new Date())
+    .toLocaleUpperCase(tr ? 'tr-TR' : 'en-GB');
 
   const focusAreas = about?.expertise?.length
     ? about.expertise
@@ -122,120 +126,143 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
 
   return (
     <div className="executive-home heritage-home">
-      {/* 1. HERITAGE COVER HERO (OLD PARCHMENT + HERITAGE INK) */}
-      <section className="heritage-hero" aria-labelledby="home-heading">
-        <div className="heritage-hero-grid container">
-          <EditorialIntro>
-            <p className="eyebrow heritage-hero-eyebrow">
+      {/* 1. 1900-1930s BROADSHEET FINANCIAL NEWSPAPER FRONT-PAGE HERO */}
+      <section className="heritage-hero broadsheet-hero" aria-labelledby="home-heading">
+        <div className="container">
+          {/* Newspaper Dateline Strip */}
+          <div className="broadsheet-dateline">
+            <span>
               {tr
-                ? 'Kurumsal Finansman · Analiz · Değer'
-                : 'Corporate Finance · Analysis · Value'}
-            </p>
-            <h1 id="home-heading" className="hero-title heritage-hero-title">
-              {home?.headline ||
-                (tr
-                  ? 'Rakamların ötesinde,\nbüyük resme bakış.'
-                  : 'Beyond the numbers.\nA broader perspective.')}
-            </h1>
+                ? 'BAĞIMSIZ FİNANS VE EKONOMİ YAYINI'
+                : 'INDEPENDENT FINANCE & ECONOMICS JOURNAL'}
+            </span>
+            <span className="broadsheet-dateline-city">İSTANBUL</span>
+            <span>{todayLabel}</span>
+          </div>
 
-            <p className="hero-intro heritage-hero-spot">
-              {home?.intro ||
-                (tr
-                  ? 'Merhaba, ben Deniz Tören. Küresel ekonomi, finansal piyasalar, kurumsal finans ve kitaplar üzerine bağımsız yazılar, analizler ve kişisel notlar paylaşıyorum.'
-                  : 'I’m Deniz Tören. Here I publish independent essays, market analyses and personal notes on the global economy, financial markets, corporate finance and books.')}
-            </p>
+          {/* Monumental Broadsheet Banner Headline */}
+          <div className="broadsheet-banner">
+            <EditorialIntro>
+              <h1 id="home-heading" className="broadsheet-headline">
+                {home?.headline ||
+                  (tr
+                    ? 'Rakamların ötesinde, büyük resme bakış.'
+                    : 'Beyond the numbers. A broader perspective.')}
+              </h1>
+            </EditorialIntro>
+          </div>
 
-            <div className="hero-actions">
-              <Link className="heritage-btn-primary" href={href(locale, 'articles')}>
-                {tr ? 'Yazıları İncele' : 'Explore Essays'}
-                <ArrowRight size={16} aria-hidden="true" />
-              </Link>
-              <Link className="heritage-btn-secondary" href={href(locale, 'about')}>
-                {t.nav.about}
-              </Link>
-            </div>
-
-            <div className="heritage-inline-links">
-              <a href={competenciesHref} className="heritage-text-link">
-                {tr ? 'Yetkinliklerim' : 'Competencies'}
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-              <span className="heritage-sep" aria-hidden="true">
-                /
-              </span>
-              <a
-                href="https://www.linkedin.com/in/deniztoren/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="heritage-text-link"
-              >
-                LinkedIn
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-              <span className="heritage-sep" aria-hidden="true">
-                /
-              </span>
-              <Link href={href(locale, 'contact')} className="heritage-text-link">
-                {t.nav.contact}
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </Link>
-            </div>
-          </EditorialIntro>
-
-          {/* Right 5 Columns: Crisp Editorial Author Dossier & Latest Issue */}
-          <aside
-            className="heritage-dossier"
-            aria-label={tr ? 'Yazar künyesi ve öne çıkan dosya' : 'Author dossier and latest issue'}
-          >
-            <div className="heritage-dossier-top">
-              {portrait ? (
-                <div className="heritage-hero-portrait-frame">
+          {/* 2-Column Broadsheet Front Page: Engraved Plate + Front Page Dispatch */}
+          <div className="broadsheet-grid">
+            {/* Left 64%: 1920s Copperplate Engraving + Editorial Lead */}
+            <div className="broadsheet-main-col">
+              <figure className="broadsheet-plate">
+                <div className="broadsheet-plate-frame">
                   <Image
-                    src={portrait}
-                    alt={portraitAlt || 'Deniz Tören'}
+                    src="/media/editorial/heritage-frontpage-engraving.jpg"
+                    alt={
+                      tr
+                        ? 'Klasik borsa mimarisi ve deniz ticareti gravür illüstrasyonu'
+                        : 'Classical exchange architecture and maritime trade engraving illustration'
+                    }
                     fill
-                    sizes="120px"
-                    className="heritage-portrait-img"
+                    sizes="(max-width: 960px) 100vw, 760px"
+                    className="broadsheet-plate-img"
                     priority
                   />
                 </div>
-              ) : null}
-              <div className="heritage-portrait-caption">
-                <span className="eyebrow">{tr ? 'Yazar' : 'Author'}</span>
-                <strong>Deniz Tören</strong>
-                <span>
+                <figcaption className="broadsheet-plate-caption">
                   {tr
-                    ? 'International Finance Manager · Nurol İnşaat'
-                    : 'International Finance Manager · Nurol Construction'}
-                </span>
+                    ? 'Sermaye, kurumsal finansman ve küresel ticaret üzerine bağımsız analizler.'
+                    : 'Independent analyses on capital, corporate finance and global trade.'}
+                </figcaption>
+              </figure>
+
+              <p className="broadsheet-standfirst">
+                {home?.intro ||
+                  (tr
+                    ? 'Küresel ekonomi, finansal piyasalar, kurumsal finans ve stratejik karar alma üzerine bağımsız yazılar, analizler ve kişisel notlar.'
+                    : 'Independent essays, market analyses and personal notes on the global economy, financial markets, corporate finance and strategic decision-making.')}
+              </p>
+
+              <div className="hero-actions">
+                <Link
+                  className="heritage-btn-primary"
+                  href={href(locale, 'articles')}
+                >
+                  {tr ? 'Yazıları İncele' : 'Explore Essays'}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+                <a className="heritage-btn-secondary" href={competenciesHref}>
+                  {tr ? 'Uzmanlık Alanları' : 'Areas of Expertise'}
+                </a>
+                <Link
+                  className="heritage-text-link"
+                  href={href(locale, 'about')}
+                >
+                  {t.nav.about}
+                  <ArrowUpRight size={15} aria-hidden="true" />
+                </Link>
               </div>
             </div>
 
-            {featured ? (
-              <div className="heritage-dossier-issue">
-                <span className="eyebrow">
-                  {tr ? 'Öne Çıkan Dosya' : 'Featured Issue'} ·{' '}
-                  {categoryNames[locale][featured.entry.category]}
-                </span>
-                <Link
-                  href={storyHref(featured)}
-                  className="heritage-dossier-title"
-                >
-                  {featured.entry.title}
-                </Link>
-                <p className="heritage-dossier-excerpt">
-                  {featured.entry.excerpt}
-                </p>
-                <Link
-                  href={storyHref(featured)}
-                  className="heritage-text-link"
-                >
-                  <span>{tr ? 'Dosyayı oku' : 'Read essay'}</span>
-                  <ArrowRight size={15} aria-hidden="true" />
-                </Link>
+            {/* Right 36%: Front Page Dispatch Column */}
+            <aside
+              className="broadsheet-dispatch-col"
+              aria-label={tr ? 'Ön sayfa dosyaları' : 'Front page dispatch'}
+            >
+              <div className="broadsheet-col-header">
+                <span>{tr ? 'ÖN SAYFA DOSYALARI' : 'FRONT PAGE DISPATCH'}</span>
               </div>
-            ) : null}
-          </aside>
+
+              {featured ? (
+                <article className="broadsheet-dispatch-lead">
+                  <div className="editorial-meta-line compact">
+                    <span className="eyebrow">
+                      {categoryNames[locale][featured.entry.category]}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {featured.entry.publishDate
+                        ? formatDate(featured.entry.publishDate, locale)
+                        : ''}
+                    </span>
+                  </div>
+                  <h2>
+                    <Link href={storyHref(featured)}>
+                      {featured.entry.title}
+                    </Link>
+                  </h2>
+                  <p>{featured.entry.excerpt}</p>
+                  <Link
+                    href={storyHref(featured)}
+                    className="heritage-text-link"
+                  >
+                    <span>{tr ? 'Dosyayı oku' : 'Read dispatch'}</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </Link>
+                </article>
+              ) : null}
+
+              {frontPageDispatch.map((post) => (
+                <article key={post.slug} className="broadsheet-dispatch-item">
+                  <div className="editorial-meta-line compact">
+                    <span className="eyebrow">
+                      {categoryNames[locale][post.entry.category]}
+                    </span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {post.entry.estimatedReadingMinutes} {t.min}
+                    </span>
+                  </div>
+                  <h3>
+                    <Link href={storyHref(post)}>{post.entry.title}</Link>
+                  </h3>
+                  <p>{post.entry.excerpt}</p>
+                </article>
+              ))}
+            </aside>
+          </div>
         </div>
       </section>
 
