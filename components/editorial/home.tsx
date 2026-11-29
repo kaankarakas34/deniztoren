@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import {
   getAbout,
-  getHome,
   getMedia,
   getPosts,
   getSettings,
@@ -21,8 +20,7 @@ import { Newsletter } from './newsletter';
 import { storyHref } from './story-card';
 
 export async function EditorialHome({ locale }: { locale: Locale }) {
-  const [home, posts, settings, media, about] = await Promise.all([
-    getHome(locale),
+  const [posts, settings, media, about] = await Promise.all([
     getPosts(locale),
     getSettings(),
     getMedia(locale),
@@ -32,9 +30,8 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
   const tr = locale === 'tr';
   const featured = posts.find((post) => post.entry.featured) ?? posts[0];
   const restPosts = posts.filter((post) => post.slug !== featured?.slug);
-  const frontPageDispatch = restPosts.slice(0, 2);
-  const railPosts = restPosts.slice(0, 4);
-  const morePosts = restPosts.slice(4, 7);
+  const frontPageDispatch = restPosts.slice(0, 4);
+  const archiveRowPosts = restPosts.slice(4, 10);
   const newsletter = safeExternalUrl(settings?.newsletterUrl);
   const todayLabel = new Intl.DateTimeFormat(tr ? 'tr-TR' : 'en-GB', {
     day: 'numeric',
@@ -140,21 +137,22 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
             <span>{todayLabel}</span>
           </div>
 
-          {/* Monumental Broadsheet Banner Headline */}
-          <div className="broadsheet-banner">
-            <EditorialIntro>
-              <h1 id="home-heading" className="broadsheet-headline">
-                {home?.headline ||
-                  (tr
-                    ? 'Rakamların ötesinde, büyük resme bakış.'
-                    : 'Beyond the numbers. A broader perspective.')}
-              </h1>
-            </EditorialIntro>
+          {/* Compact Single-Sentence Author Intro Bar + About Button (No Photo) */}
+          <div className="broadsheet-intro-strip">
+            <p className="broadsheet-intro-line">
+              {tr
+                ? '13 yılı aşkın kurumsal finans, proje finansmanı ve uluslararası sendikasyon deneyimiyle ekonomi, piyasalar ve stratejik karar alma üzerine bağımsız analizler.'
+                : 'Independent analyses on economics, markets and strategic decision-making backed by over 13 years in corporate finance, project finance and international syndication.'}
+            </p>
+            <Link className="heritage-btn-secondary broadsheet-about-btn" href={href(locale, 'about')}>
+              {t.nav.about}
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
           </div>
 
-          {/* 2-Column Broadsheet Front Page: Engraved Plate + Front Page Dispatch */}
+          {/* 2-Column Broadsheet Front Page: Copperplate Engraving + Lead Story | Dispatch Column */}
           <div className="broadsheet-grid">
-            {/* Left 64%: 1920s Copperplate Engraving + Editorial Lead */}
+            {/* Left 64%: 1920s Copperplate Engraving + Lead Front-Page Story */}
             <div className="broadsheet-main-col">
               <figure className="broadsheet-plate">
                 <div className="broadsheet-plate-frame">
@@ -171,54 +169,13 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                     priority
                   />
                 </div>
-                <figcaption className="broadsheet-plate-caption">
-                  {tr
-                    ? 'Sermaye, kurumsal finansman ve küresel ticaret üzerine bağımsız analizler.'
-                    : 'Independent analyses on capital, corporate finance and global trade.'}
-                </figcaption>
               </figure>
 
-              <p className="broadsheet-standfirst">
-                {home?.intro ||
-                  (tr
-                    ? 'Küresel ekonomi, finansal piyasalar, kurumsal finans ve stratejik karar alma üzerine bağımsız yazılar, analizler ve kişisel notlar.'
-                    : 'Independent essays, market analyses and personal notes on the global economy, financial markets, corporate finance and strategic decision-making.')}
-              </p>
-
-              <div className="hero-actions">
-                <Link
-                  className="heritage-btn-primary"
-                  href={href(locale, 'articles')}
-                >
-                  {tr ? 'Yazıları İncele' : 'Explore Essays'}
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-                <a className="heritage-btn-secondary" href={competenciesHref}>
-                  {tr ? 'Uzmanlık Alanları' : 'Areas of Expertise'}
-                </a>
-                <Link
-                  className="heritage-text-link"
-                  href={href(locale, 'about')}
-                >
-                  {t.nav.about}
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Right 36%: Front Page Dispatch Column */}
-            <aside
-              className="broadsheet-dispatch-col"
-              aria-label={tr ? 'Ön sayfa dosyaları' : 'Front page dispatch'}
-            >
-              <div className="broadsheet-col-header">
-                <span>{tr ? 'ÖN SAYFA DOSYALARI' : 'FRONT PAGE DISPATCH'}</span>
-              </div>
-
               {featured ? (
-                <article className="broadsheet-dispatch-lead">
-                  <div className="editorial-meta-line compact">
+                <EditorialIntro>
+                  <div className="editorial-meta-line">
                     <span className="eyebrow">
+                      {tr ? 'Kapak Dosyası' : 'Front Page'} ·{' '}
                       {categoryNames[locale][featured.entry.category]}
                     </span>
                     <span aria-hidden="true">·</span>
@@ -227,22 +184,49 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                         ? formatDate(featured.entry.publishDate, locale)
                         : ''}
                     </span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {featured.entry.estimatedReadingMinutes} {t.min}
+                    </span>
                   </div>
-                  <h2>
+                  <h1 id="home-heading" className="broadsheet-lead-h1">
                     <Link href={storyHref(featured)}>
                       {featured.entry.title}
                     </Link>
-                  </h2>
-                  <p>{featured.entry.excerpt}</p>
-                  <Link
-                    href={storyHref(featured)}
-                    className="heritage-text-link"
-                  >
-                    <span>{tr ? 'Dosyayı oku' : 'Read dispatch'}</span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                </article>
+                  </h1>
+                  <p className="broadsheet-standfirst">
+                    {featured.entry.excerpt}
+                  </p>
+                  <div className="hero-actions">
+                    <Link
+                      className="heritage-btn-primary"
+                      href={storyHref(featured)}
+                    >
+                      {tr ? 'Kapak Dosyasını Oku' : 'Read Front-Page Essay'}
+                      <ArrowRight size={16} aria-hidden="true" />
+                    </Link>
+                    <Link
+                      className="heritage-btn-secondary"
+                      href={href(locale, 'articles')}
+                    >
+                      {t.allArticles}
+                    </Link>
+                  </div>
+                </EditorialIntro>
               ) : null}
+            </div>
+
+            {/* Right 36%: Front Page Dispatch Column (4 Latest Essays) */}
+            <aside
+              className="broadsheet-dispatch-col"
+              aria-label={tr ? 'Ön sayfa dosyaları' : 'Front page dispatch'}
+            >
+              <div className="broadsheet-col-header">
+                <span>{tr ? 'ÖN SAYFA DOSYALARI' : 'FRONT PAGE DISPATCH'}</span>
+                <Link href={href(locale, 'articles')} className="broadsheet-col-all">
+                  {tr ? 'Tümü' : 'All'} →
+                </Link>
+              </div>
 
               {frontPageDispatch.map((post) => (
                 <article key={post.slug} className="broadsheet-dispatch-item">
@@ -252,12 +236,14 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>
-                      {post.entry.estimatedReadingMinutes} {t.min}
+                      {post.entry.publishDate
+                        ? formatDate(post.entry.publishDate, locale)
+                        : ''}
                     </span>
                   </div>
-                  <h3>
+                  <h2>
                     <Link href={storyHref(post)}>{post.entry.title}</Link>
-                  </h3>
+                  </h2>
                   <p>{post.entry.excerpt}</p>
                 </article>
               ))}
@@ -270,7 +256,7 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
         <hr className="editorial-rule editorial-rule--strong" />
       </div>
 
-      {/* 2. FEATURED ANALYSES & ESSAYS — MAGAZINE COLUMN LAYOUT */}
+      {/* 2. ARCHIVE EDITION — CATEGORY INDEX & 3-COLUMN NEWSPAPER ESSAY GRID */}
       <section
         className="heritage-editorial-section"
         id="news"
@@ -312,93 +298,31 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
             </Link>
           </div>
 
-          {featured ? (
-            <div className="editorial-asymmetric-grid heritage-columns-grid">
-              {/* Left 62%: Lead Feature Article */}
-              <article className="editorial-lead-story heritage-lead-article">
-                <Link
-                  href={storyHref(featured)}
-                  className="editorial-lead-media heritage-media-frame"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                >
-                  {featured.entry.coverImage ? (
-                    <Image
-                      src={featured.entry.coverImage}
-                      alt={featured.entry.coverAlt || ''}
-                      fill
-                      sizes="(max-width: 900px) 100vw, 60vw"
-                      className="editorial-lead-img heritage-engraving-img"
-                    />
-                  ) : (
-                    <div className="image-fallback" />
-                  )}
-                </Link>
-                <div className="editorial-lead-body">
-                  <div className="editorial-meta-line">
+          {archiveRowPosts.length ? (
+            <div className="heritage-archive-columns">
+              {archiveRowPosts.map((post) => (
+                <article key={post.slug} className="heritage-archive-item">
+                  <div className="editorial-meta-line compact">
                     <span className="eyebrow">
-                      {categoryNames[locale][featured.entry.category]}
+                      {categoryNames[locale][post.entry.category]}
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>
-                      {featured.entry.demo
-                        ? t.demo
-                        : featured.entry.publishDate
-                          ? formatDate(featured.entry.publishDate, locale)
-                          : ''}
+                      {post.entry.publishDate
+                        ? formatDate(post.entry.publishDate, locale)
+                        : ''}
                     </span>
                     <span aria-hidden="true">·</span>
                     <span>
-                      {featured.entry.estimatedReadingMinutes} {t.min}
+                      {post.entry.estimatedReadingMinutes} {t.min}
                     </span>
                   </div>
-                  <h3 className="editorial-lead-title">
-                    <Link href={storyHref(featured)}>
-                      {featured.entry.title}
-                    </Link>
+                  <h3>
+                    <Link href={storyHref(post)}>{post.entry.title}</Link>
                   </h3>
-                  <p className="editorial-lead-excerpt">
-                    {featured.entry.excerpt}
-                  </p>
-                  <Link
-                    className="heritage-text-link"
-                    href={storyHref(featured)}
-                  >
-                    <span>
-                      {tr ? 'Yazının tamamını oku' : 'Read full essay'}
-                    </span>
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-
-              {/* Right 38%: Scannable Recent Essays Rail */}
-              <div className="editorial-briefing-rail heritage-rail">
-                <div className="briefing-rail-header">
-                  <span>{tr ? 'Son Yazılar' : 'Recent Essays'}</span>
-                </div>
-                <div className="briefing-list">
-                  {railPosts.map((post) => (
-                    <article key={post.slug} className="briefing-item">
-                      <div className="editorial-meta-line compact">
-                        <span className="eyebrow">
-                          {categoryNames[locale][post.entry.category]}
-                        </span>
-                        <span aria-hidden="true">·</span>
-                        <span>
-                          {post.entry.publishDate
-                            ? formatDate(post.entry.publishDate, locale)
-                            : ''}
-                        </span>
-                      </div>
-                      <h4 className="briefing-title">
-                        <Link href={storyHref(post)}>{post.entry.title}</Link>
-                      </h4>
-                      <p className="briefing-excerpt">{post.entry.excerpt}</p>
-                    </article>
-                  ))}
-                </div>
-              </div>
+                  <p>{post.entry.excerpt}</p>
+                </article>
+              ))}
             </div>
           ) : (
             <div className="journal-empty">
@@ -406,29 +330,6 @@ export async function EditorialHome({ locale }: { locale: Locale }) {
               <p>{t.noArticlesText}</p>
             </div>
           )}
-
-          {/* Extra Reading Row */}
-          {morePosts.length ? (
-            <div className="more-essays-row heritage-three-col">
-              {morePosts.map((post) => (
-                <article key={post.slug} className="more-essay-item">
-                  <div className="editorial-meta-line compact">
-                    <span className="eyebrow">
-                      {categoryNames[locale][post.entry.category]}
-                    </span>
-                    <span aria-hidden="true">·</span>
-                    <span>
-                      {post.entry.estimatedReadingMinutes} {t.min}
-                    </span>
-                  </div>
-                  <h4>
-                    <Link href={storyHref(post)}>{post.entry.title}</Link>
-                  </h4>
-                  <p>{post.entry.excerpt}</p>
-                </article>
-              ))}
-            </div>
-          ) : null}
         </div>
       </section>
 
